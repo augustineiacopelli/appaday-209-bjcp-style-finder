@@ -1,0 +1,14 @@
+# BJCP subtypes with their own vital statistics that the source JSON and XML files leave out.
+# Checked 2026-12-02 against the style pages on bjcp.org (URLs in each line's comment).
+# Columns: guide|parent code|type name|OG|FG|IBU|SRM|ABV   (ranges as low~high)
+# 2021 Specialty IPA types: https://www.bjcp.org/style/2021/21/
+bjcp2021|21B|Belgian IPA|1.058~1.080|1.008~1.016|50~100|5~8|6.2~9.5
+bjcp2021|21B|Black IPA|1.050~1.085|1.010~1.018|50~90|25~40|5.5~9.0
+bjcp2021|21B|Brown IPA|1.056~1.070|1.008~1.016|40~70|18~35|5.5~7.5
+bjcp2021|21B|Brut IPA|1.046~1.057|0.990~1.004|20~30|2~4|6.0~7.5
+bjcp2021|21B|Red IPA|1.056~1.070|1.008~1.016|40~70|11~17|5.5~7.5
+bjcp2021|21B|Rye IPA|1.056~1.075|1.008~1.014|50~75|6~14|5.5~8.0
+bjcp2021|21B|White IPA|1.056~1.065|1.010~1.016|40~70|5~6|5.5~7.0
+# 2015 Kellerbier types: https://www.bjcp.org/style/2015/7/
+bjcp2015|7C|Pale Kellerbier|1.045~1.051|1.008~1.012|20~35|3~7|4.7~5.4
+bjcp2015|7C|Amber Kellerbier|1.048~1.054|1.012~1.016|25~40|7~17|4.8~5.4

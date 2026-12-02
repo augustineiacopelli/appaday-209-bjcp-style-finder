@@ -1,0 +1,174 @@
+# Brewers Association 2026 Beer Style Guidelines, vital statistics only.
+# Captured 2026-12-02 from https://www.brewersassociation.org/edu/brewers-association-beer-style-guidelines/
+# by reading each style's statistics line in the page text. No descriptions are copied.
+# Columns: name|family|OG|FG|IBU|SRM|ABV(volume)|page anchor
+# A range is low~high, low~+ is open ended (for example SRM 40+), v is "varies" or not given.
+# 2026 Brewers Association Beer Style Guidelines used with permission of Brewers Association.
+Ordinary Bitter|British Origin Ale|1.033~1.038|1.006~1.012|20~35|5~12|3.00~4.20|941
+Special Bitter or Best Bitter|British Origin Ale|1.038~1.045|1.006~1.012|28~40|6~14|4.20~4.80|972
+Extra Special Bitter|British Origin Ale|1.046~1.06|1.01~1.016|30~45|8~17|4.80~5.80|892
+English-Style Summer Ale|British Origin Ale|1.036~1.05|1.006~1.012|20~30|3~6|3.70~5.10|886
+Classic English-Style Pale Ale|British Origin Ale|1.04~1.056|1.008~1.016|20~40|5~12|4.40~5.30|805
+British-Style India Pale Ale|British Origin Ale|1.046~1.064|1.012~1.018|35~63|6~14|4.50~7.10|863
+Strong Ale|British Origin Ale|1.06~1.125|1.014~1.04|30~60|8~21|7.00~11.30|976
+Old Ale|British Origin Ale|1.058~1.088|1.014~1.03|30~60|12~30|6.30~9.10|940
+English-Style Pale Mild Ale|British Origin Ale|1.03~1.036|1.004~1.008|10~20|6~9|3.40~4.40|885
+English-Style Dark Mild Ale|British Origin Ale|1.03~1.036|1.004~1.008|10~24|17~34|3.40~4.40|884
+English-Style Brown Ale|British Origin Ale|1.04~1.05|1.008~1.014|12~25|12~45|4.20~6.00|883
+Brown Porter|British Origin Ale|1.04~1.05|1.006~1.014|20~30|20~35|4.40~6.00|864
+Robust Porter|British Origin Ale|1.045~1.06|1.008~1.016|25~40|30~+|5.10~6.60|957
+Sweet Stout or Cream Stout|British Origin Ale|1.045~1.056|1.012~1.02|15~25|40~+|3.20~6.30|978
+Oatmeal Stout|British Origin Ale|1.038~1.056|1.008~1.02|20~40|20~+|3.80~6.10|939
+British-Style Imperial Stout|British Origin Ale|1.08~1.1|1.02~1.03|45~65|20~35|7.00~12.00|862
+British-Style Barley Wine Ale|British Origin Ale|1.085~1.12|1.024~1.028|40~65|11~36|8.50~12.20|861
+Irish-Style Red Ale|Irish Origin Ale|1.04~1.048|1.01~1.014|20~28|11~18|4.00~4.80|921
+Classic Irish-Style Dry Stout|Irish Origin Ale|1.038~1.048|1.008~1.012|30~40|40~+|4.10~5.30|870
+Export-Style Stout|Irish Origin Ale|1.052~1.072|1.008~1.02|30~60|40~+|5.60~8.00|891
+Golden or Blonde Ale|North American Origin Ale|1.045~1.054|1.008~1.016|15~25|3~7|4.10~5.10|914
+Session India Pale Ale|North American Origin Ale|1.008~1.052|1.005~1.014|20~55|3~12|0.50~5.00|964
+American-Style Amber/Red Ale|North American Origin Ale|1.048~1.058|1.01~1.018|25~45|8~18|4.40~6.10|812
+American-Style Pale Ale|North American Origin Ale|1.044~1.05|1.008~1.014|30~50|4~7|4.40~5.40|830
+Juicy or Hazy Pale Ale|North American Origin Ale|1.044~1.05|1.008~1.014|5~30|3~7|4.40~5.40|925
+American-Style Strong Pale Ale|North American Origin Ale|1.05~1.058|1.006~1.01|40~50|3~8|5.60~6.40|834
+Juicy or Hazy Strong Pale Ale|North American Origin Ale|1.05~1.058|1.010~1.018|15~40|3~8|5.60~6.40|926
+American-Style India Pale Ale|North American Origin Ale|1.06~1.07|1.01~1.016|50~70|4~12|6.30~7.50|824
+Juicy or Hazy India Pale Ale|North American Origin Ale|1.06~1.07|1.012~1.020|20~50|3~7|6.30~7.50|924
+American-Belgo-Style Ale|North American Origin Ale|v|v|v|v|v|810
+American-Style Brown Ale|North American Origin Ale|1.04~1.06|1.01~1.018|30~45|15~26|4.20~6.30|815
+American-Style Black Ale|North American Origin Ale|1.056~1.075|1.012~1.018|40~70|35~+|6.30~7.60|814
+American-Style Stout|North American Origin Ale|1.05~1.075|1.01~1.022|35~60|40~+|5.70~8.00|833
+American-Style Imperial Porter|North American Origin Ale|1.08~1.1|1.02~1.03|35~50|40~+|7.00~12.00|822
+American-Style Imperial Stout|North American Origin Ale|1.08~1.1|1.02~1.03|50~80|40~+|7.00~12.00|823
+Double Hoppy Red Ale|North American Origin Ale|1.058~1.08|1.015~1.024|45~80|10~17|6.10~7.90|881
+Imperial Red Ale|North American Origin Ale|1.08~1.1|1.02~1.028|55~85|10~17|8.00~10.60|918
+American-Style Imperial or Double India Pale Ale|North American Origin Ale|1.067~1.087|1.009~1.016|65~100|2~7|7.60~10.60|821
+Juicy or Hazy Imperial or Double India Pale Ale|North American Origin Ale|1.067~1.087|1.014~1.024|30~80|2~7|7.60~10.60|923
+American-Style Barley Wine Ale|North American Origin Ale|1.09~1.12|1.024~1.028|60~100|11~18|8.50~12.20|813
+American-Style Wheat Wine Ale|North American Origin Ale|1.088~1.12|1.024~1.032|45~85|5~+|8.50~12.20|835
+Smoke Porter|North American Origin Ale|v|v|v|v|v|966
+American-Style Sour Ale|North American Origin Ale|v|v|v|v|v|832
+American-Style Fruited Sour Ale|North American Origin Ale|v|v|v|v|v|820
+Kentucky Common Beer|North American Origin Ale|1.04~1.055|1.01~1.018|15~30|11~20|4.00~5.50|929
+American-Style Fruit Beer|North American Origin Ale|1.03~1.11|1.006~1.03|5~70|5~50|2.50~12.00|819
+West Coast-Style India Pale Ale|North American Origin Ale|1.055~1.07|1.005~1.012|50~75|2~6|6.3~7.5|982
+German-Style Koelsch|German Origin Ale|1.042~1.048|1.006~1.01|22~30|3~6|4.80~5.30|904
+German-Style Altbier|German Origin Ale|1.044~1.052|1.008~1.014|25~52|11~19|4.60~5.60|900
+Berliner-Style Weisse|German Origin Ale|1.028~1.044|1.004~1.006|3~6|2~4|2.80~5.00|857
+Leipzig-Style Gose|German Origin Ale|1.036~1.056|1.008~1.012|5~15|2~7|4.40~5.40|930
+Contemporary-Style Gose|German Origin Ale|1.036~1.056|1.008~1.012|5~30|3~9|4.40~5.40|877
+South German-Style Hefeweizen|German Origin Ale|1.047~1.056|1.008~1.016|10~15|3~9|4.90~5.60|969
+South German-Style Kristal Weizen|German Origin Ale|1.047~1.056|1.008~1.016|10~15|3~9|4.90~5.60|970
+German-Style Leichtes Weizen|German Origin Ale|1.028~1.044|1.004~1.008|10~15|3.5~15|2.50~3.50|906
+South German-Style Bernsteinfarbenes Weizen|German Origin Ale|1.048~1.056|1.008~1.016|10~15|9~13|4.80~5.40|967
+South German-Style Dunkel Weizen|German Origin Ale|1.048~1.056|1.008~1.016|10~15|10~25|4.80~5.40|968
+South German-Style Weizenbock|German Origin Ale|1.066~1.08|1.016~1.028|15~35|4.5~30|7.00~9.50|971
+German-Style Rye Ale|German Origin Ale|1.047~1.056|1.008~1.016|10~15|4~25|4.90~5.60|910
+Bamberg-Style Weiss Rauchbier|German Origin Ale|1.047~1.056|1.008~1.016|10~15|4~18|4.90~5.60|842
+Belgian-Style Table Beer|Belgian and French Origin Ale|1.008~1.023|1.002~1.008|5~15|5~50|0.50~2.00|854
+Belgian-Style Session Ale|Belgian and French Origin Ale|1.018~1.04|1.002~1.01|5~35|v|2.10~5.00|850
+Belgian-Style Speciale Belge|Belgian and French Origin Ale|1.04~1.054|1.008~1.014|20~30|4~12|5.00~6.20|851
+Belgian-Style Blonde Ale|Belgian and French Origin Ale|1.054~1.068|1.01~1.014|15~40|2~7|6.30~7.90|843
+Belgian-Style Strong Blonde Ale|Belgian and French Origin Ale|1.064~1.096|1.008~1.018|20~50|2~7|7.10~11.20|852
+Belgian-Style Strong Dark Ale|Belgian and French Origin Ale|1.064~1.096|1.012~1.018|20~50|8~40|7.10~11.20|853
+Belgian-Style Dubbel|Belgian and French Origin Ale|1.06~1.075|1.012~1.016|20~40|16~36|6.30~7.60|844
+Belgian-Style Tripel|Belgian and French Origin Ale|1.063~1.092|1.008~1.014|20~50|4~9|7.10~10.10|855
+Belgian-Style Quadrupel|Belgian and French Origin Ale|1.092~1.12|1.014~1.02|25~50|16~36|10.00~14.20|849
+Belgian-Style Witbier|Belgian and French Origin Ale|1.038~1.05|1.008~1.014|10~17|2~4|4.00~5.50|856
+Classic French & Belgian-Style Saison|Belgian and French Origin Ale|1.040~1.060|1.004~1.008|20~38|2~15|4.50~6.50|869
+Specialty Saison|Belgian and French Origin Ale|1.04~1.08|1.005~1.014|20~40|3~20|5.00~9.30|975
+French-Style Biere de Garde|Belgian and French Origin Ale|1.060~1.080|1.010~1.016|20~30|4~16|4.40~8.00|895
+Belgian-Style Flanders Oud Bruin or Oud Red Ale|Belgian and French Origin Ale|1.044~1.056|1.008~1.016|5~18|12~25|4.80~6.60|845
+Belgian-Style Lambic|Belgian and French Origin Ale|1.044~1.065|1~1.01|11~23|6~13|5.00~7.60|848
+Traditional Belgian-Style Gueuze|Belgian and French Origin Ale|1.044~1.065|1~1.01|11~23|6~13|5.00~8.00|979
+Contemporary Belgian-Style Spontaneous Fermented Ale|Belgian and French Origin Ale|1.044~1.072|1.004~1.016|11~23|6~40|5.00~8.90|876
+Other Belgian-Style Ale|Belgian and French Origin Ale|v|v|v|v|v|303
+Belgian-Style Fruit Beer|Belgian and French Origin Ale|1.03~1.11|1.006~1.03|5~30|5~50|2.50~12.00|846
+Grodziskie|Other Origin Ale|1.031~1.034|1.009~1.012|20~30|3~6|2.50~3.30|915
+Adambier|Other Origin Ale|1.07~1.09|1.01~1.02|30~50|15~35|9.00~11.00|808
+Dutch-Style Kuit, Kuyt or Koyt|Other Origin Ale|1.05~1.08|1.006~1.015|25~35|5~12.5|4.70~7.90|882
+International-Style Pale Ale|Other Origin Ale|1.04~1.06|1.006~1.014|20~42|5~12|4.40~6.60|919
+Classic Australian-Style Pale Ale|Other Origin Ale|1.04~1.052|1.004~1.01|15~35|3~10|4.00~6.00|868
+Australian-Style Pale Ale|Other Origin Ale|1.04~1.052|1.006~1.01|15~40|3~9|4.00~6.00|837
+New Zealand-Style Pale Ale|Other Origin Ale|1.04~1.052|1.006~1.01|15~40|3~9|4.00~6.00|937
+New Zealand-Style India Pale Ale|Other Origin Ale|1.06~1.07|1.01~1.016|50~70|3~8|6.30~7.50|936
+Finnish-Style Sahti|Other Origin Ale|1.06~1.09|1.016~1.04|3~16|4~12|7.00~8.50|894
+Swedish-Style Gotlandsdricke|Other Origin Ale|1.04~1.05|1.01~1.014|15~25|4~12|5.50~6.50|977
+Breslau-Style Schoeps|Other Origin Ale|1.067~1.072|1.016~1.024|20~30|2~40|6.00~7.00|859
+Scottish-Style Light Ale|Scottish Origin Ale|1.03~1.035|1.006~1.01|9~20|6~15|2.80~3.50|962
+Scottish-Style Heavy Ale|Scottish Origin Ale|1.035~1.04|1.01~1.014|12~20|8~30|3.50~4.10|961
+Scottish-Style Export Ale|Scottish Origin Ale|1.04~1.05|1.01~1.018|15~25|9~19|4.10~6.00|960
+Scotch Ale or Wee Heavy|Scottish Origin Ale|1.072~1.085|1.016~1.028|25~35|15~30|6.60~8.50|959
+Czech-Style Pale Lager|European Origin Lager|1.044~1.052|1.009~1.014|22~40|4~7|4.60~5.10|858
+Vienna-Style Lager|European Origin Lager|1.046~1.056|1.008~1.018|20~26|6~18|4.80~5.40|981
+Baltic-Style Porter|European Origin Lager|1.072~1.092|1.016~1.022|35~40|30~+|7.60~9.30|838
+Czech-Style Amber Lager|European Origin Lager|1.044~1.06|1.009~1.017|20~35|10~17|4.40~5.80|1000
+Czech-Style Dark Lager|European Origin Lager|1.044~1.06|1.009~1.015|18~35|35~+|4.40~5.80|1001
+Italian-Style Pilsener|European Origin Lager|1.044~1.052|1.006~1.013|25~50|3~4|4.5~5.3|922
+American-Style Lager|North American Origin Lager|1.04~1.048|1.006~1.012|5~15|2~4|4.10~5.10|826
+Contemporary American-Style Lager|North American Origin Lager|1.04~1.048|1.006~1.012|5~16|2~4|4.10~5.10|873
+American-Style Light Lager|North American Origin Lager|1.024~1.04|0.992~1.008|4~10|1.5~4|3.50~4.40|827
+Contemporary American-Style Light Lager|North American Origin Lager|1.024~1.04|0.992~1.008|5~20|1.5~12|3.50~4.40|874
+American-Style Pilsener|North American Origin Lager|1.045~1.06|1.012~1.018|25~40|3~6|4.90~6.00|831
+Contemporary American-Style Pilsener|North American Origin Lager|1.045~1.053|1.01~1.018|25~50|3~6|4.90~6.00|875
+American-Style India Pale Lager|North American Origin Lager|1.05~1.065|1.006~1.016|50~70|2.5~6|5.60~7.90|825
+American-Style Malt Liquor|North American Origin Lager|1.05~1.06|1.004~1.01|12~23|2~6|6.30~7.60|829
+American-Style Amber Lager|North American Origin Lager|1.042~1.056|1.01~1.018|18~30|6~14|4.80~5.40|811
+American-Style Maerzen/Oktoberfest|North American Origin Lager|1.05~1.06|1.012~1.02|20~30|4~15|5.10~6.00|828
+American-Style Dark Lager|North American Origin Lager|1.04~1.05|1.008~1.012|14~24|14~40|4.10~5.60|817
+Mexican-Style Light Lager|North American Origin Lager|1.026~1.044|1.003~1.01|8~17|2~3|3.20~4.20|1002
+Mexican-Style Pale Lager|North American Origin Lager|1.045~1.05|1.008~1.012|15~22|3~5|4.50~5.00|1003
+Mexican-Style Amber Lager|North American Origin Lager|1.045~1.052|1.01~1.012|12~25|7~15|4.00~5.50|1004
+Mexican-Style Dark Lager|North American Origin Lager|1.048~1.053|1.009~1.012|12~28|16~30|4.50~5.80|1006
+West Coast-Style Pilsener|North American Origin Lager|1.05~1.057|1.005~1.012|30~50|2.5~6.5|5.00~6.00|1007
+International Light Lager|Other Origin Lager|1.038~1.046|1.006~1.01|9~18|2~5|4.10~5.10|836
+International-Style Pilsener|Other Origin Lager|1.04~1.052|1.008~1.014|15~40|3~6|4.60~5.30|920
+Rice Lager|Other Origin Lager|1.040~1.052|1.004~1.008|15~30|2~6|4.0~6.0|947
+German-Style Leichtbier|German Origin Lager|1.026~1.034|1.006~1.01|16~24|2~4|2.50~3.70|905
+German-Style Pilsener|German Origin Lager|1.044~1.052|1.006~1.012|25~50|3~4|4.60~5.30|909
+Munich-Style Helles|German Origin Lager|1.044~1.048|1.008~1.012|15~25|2.5~5|4.80~5.60|935
+Dortmunder/European-Style Export|German Origin Lager|1.05~1.057|1.01~1.014|23~30|3~6|5.10~6.10|880
+Franconian-Style Rotbier|German Origin Lager|1.046~1.056|1.012~1.018|22~28|6~18|4.80~5.40|806
+German-Style Maerzen|German Origin Lager|1.052~1.057|1.012~1.02|18~25|4~15|5.10~6.00|907
+German-Style Oktoberfest/Festbier|German Origin Lager|1.054~1.057|1.01~1.014|23~29|3~8|5.10~6.10|908
+Munich-Style Dunkel|German Origin Lager|1.048~1.056|1.014~1.018|16~25|15~25|4.80~5.30|934
+European-Style Dark Lager|German Origin Lager|1.048~1.056|1.014~1.018|20~35|15~40|4.80~5.30|887
+German-Style Schwarzbier|German Origin Lager|1.044~1.052|1.01~1.015|22~30|25~40|3.80~4.90|911
+Bamberg-Style Helles Rauchbier|German Origin Lager|1.044~1.05|1.008~1.012|18~25|4~5.5|4.80~5.60|840
+Bamberg-Style Maerzen Rauchbier|German Origin Lager|1.05~1.06|1.012~1.02|18~25|4~15|5.10~6.00|841
+Bamberg-Style Bock Rauchbier|German Origin Lager|1.066~1.074|1.018~1.024|20~30|20~30|6.30~7.60|839
+German-Style Heller Bock/Maibock|German Origin Lager|1.066~1.074|1.012~1.02|20~38|4~9|6.30~8.10|903
+Traditional German-Style Bock|German Origin Lager|1.066~1.074|1.018~1.024|20~30|20~30|6.30~7.60|980
+German-Style Doppelbock|German Origin Lager|1.074~1.08|1.014~1.02|17~27|12~30|6.60~7.90|901
+German-Style Eisbock|German Origin Lager|1.074~1.116|v|26~33|15~50|8.60~14.30|902
+Belgian-Style Fruit Lambic|Hybrid/Mixed Lagers or Ale|1.036~1.072|1.008~1.016|10~15|v|4.0~9.0|847
+Session Beer|Hybrid/Mixed Lagers or Ale|1.008~1.04|1.004~1.01|10~35|2~+|0.50~5.00|963
+American-Style Cream Ale|Hybrid/Mixed Lagers or Ale|1.044~1.052|1.004~1.01|10~22|2~5|4.30~5.70|816
+California Common Beer|Hybrid/Mixed Lagers or Ale|1.045~1.056|1.01~1.018|35~45|8~15|4.60~5.70|865
+American-Style Wheat Beer|Hybrid/Mixed Lagers or Ale|1.036~1.056|1.004~1.016|10~35|2~22|3.50~5.60|300
+Kellerbier or Zwickelbier|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|301
+Fruit Wheat Beer|Hybrid/Mixed Lagers or Ale|1.03~1.11|1.006~1.03|10~35|2~10|2.50~12.00|897
+Field Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|893
+Pumpkin Spice Beer|Hybrid/Mixed Lagers or Ale|1.03~1.11|1.006~1.03|5~35|5~50|2.50~12.00|955
+Pumpkin/Squash Beer|Hybrid/Mixed Lagers or Ale|1.03~1.11|1.006~1.03|5~35|5~50|2.50~12.00|956
+Chocolate or Cocoa Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|867
+Coffee Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|871
+Chili Pepper Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|866
+Herb and Spice Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|916
+Specialty Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|123
+Specialty Honey Beer|Hybrid/Mixed Lagers or Ale|1.03~1.11|1.006~1.03|1~100|1~100|2.50~12.00|974
+Rye Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|958
+Brett Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|860
+Mixed-Culture Brett Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|933
+Ginjo Beer or Sake-Yeast Beer|Hybrid/Mixed Lagers or Ale|1.04~1.09|1.008~1.02|12~35|4~20|4.30~10.20|912
+Fresh Hop Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|896
+Wood- and Barrel-Aged Sour Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|986
+Aged Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|809
+Experimental Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|888
+Experimental India Pale Ale|Hybrid/Mixed Lagers or Ale|1.06~1.1|0.994~1.02|30~100|3~40|6.30~10.60|889
+Historical Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|917
+Wild Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|983
+Smoke Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|965
+Other Strong Ale or Lager|Hybrid/Mixed Lagers or Ale|v|v|v|v|8~+|948
+Gluten-Free Beer|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|913
+Non-Alcohol Malt Beverage|Hybrid/Mixed Lagers or Ale|v|v|v|v|v|938
+Dessert or Pastry Beer|Hybrid/Mixed Lagers or Ale|1.08~1.120|1.02~1.060|20~65|13~40|7~13|879

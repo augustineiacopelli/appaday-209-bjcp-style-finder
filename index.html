@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/209.png">
+<meta name="apple-mobile-web-app-title" content="Style Finder">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="https://augustineiacopelli.github.io/appaday/manifests/209.webmanifest">
+<script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
+<title>BJCP Style Finder | AppADay 209</title>
+<meta name="description" content="Enter OG, FG, IBU, SRM and ABV and see which beer styles your batch fits in the BJCP 2021, 2015 and 2008 guides and the Brewers Association 2026 guide, which it just misses, and how it judges against any style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15110d; --bg2:#1a1511; --surface:#211b15; --surface2:#2a231c; --line:#3a3027;
+  --text:#f4ece0; --muted:#b8ab98; --accent:#289664; --accent-text:#43c486; --on-accent:#15110d;
+  --near:#E0A030; --far:#ef7a6a; --radius:14px;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Bitter",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:radial-gradient(120% 60% at 50% -10%,#2a1f12 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);font-family:var(--sans);font-size:1rem;line-height:1.45}
+a{color:var(--accent-text)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.app{min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;width:100%;padding:0 clamp(.85rem,3.5vw,2rem) 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.wrap{width:100%;max-width:72rem;margin-inline:auto}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(21,17,13,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(.55rem + env(safe-area-inset-top)) clamp(.85rem,3.5vw,2rem) .55rem}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;min-width:0}
+.back{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;min-height:24px}
+.back:hover{color:var(--accent-text)}
+.brand h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(1.15rem,4.6vw,1.6rem);line-height:1.1;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent-text)}
+.actions{display:flex;align-items:center;gap:.4rem}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:40px;min-width:3.9rem;padding:0 .9rem;border:0;border-radius:999px;background:transparent;font-weight:600;color:var(--muted)}
+.seg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:20px;height:20px}
+
+/* panels */
+.panel{background:linear-gradient(180deg,var(--surface) 0%,var(--bg2) 100%);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(.9rem,3vw,1.25rem)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}
+.panel h2{margin:0;font-family:var(--serif);font-size:1.1rem;font-weight:700}
+.link-btn{min-height:44px;padding:0 .6rem;border:0;background:transparent;color:var(--accent-text);font-weight:600}
+.inputs{margin-top:1rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media (min-width:760px){.fields{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:.3rem;min-height:28px}
+.field label{font-weight:600;font-size:.9rem;letter-spacing:.04em}
+.field input{width:100%;min-height:50px;padding:0 .8rem;border-radius:10px;border:1.5px solid var(--line);background:#120e0b;font-family:var(--mono);font-size:1.15rem;font-weight:600}
+.field input::placeholder{color:#7d7163}
+.field input:focus{border-color:var(--accent)}
+.field.bad input{border-color:var(--far)}
+.field.locked input{background:#1b2a22;border-style:dashed;border-color:var(--accent);color:var(--accent-text)}
+.hint{min-height:1.1rem;font-size:.78rem;color:var(--muted)}
+.field.bad .hint{color:var(--far)}
+.tag{min-height:28px;padding:0 .55rem;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tag.on{border-color:var(--accent);color:var(--accent-text)}
+.tag[hidden]{display:none}
+.field.span2{grid-column:span 2}
+@media (min-width:760px){.field.span2{grid-column:auto}}
+.save-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.6rem}
+.btn{min-height:44px;padding:0 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.danger{border-color:var(--far);color:var(--far)}
+.save-form{display:flex;flex:1 1 16rem;gap:.5rem;flex-wrap:wrap}
+.save-form[hidden]{display:none}
+.save-form input,.text-in{flex:1 1 10rem;min-height:44px;padding:0 .8rem;border-radius:10px;border:1.5px solid var(--line);background:#120e0b}
+
+/* guides */
+.guides{display:flex;flex-direction:column;gap:.45rem}
+.guides-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.guides-label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.guide-note{font-size:.85rem;color:var(--muted)}
+.guide-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+@media (min-width:640px){.guide-pills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.guide-pill{min-height:48px;padding:.35rem .7rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;line-height:1.15}
+.guide-pill small{font-weight:500;font-size:.72rem;color:var(--muted)}
+.guide-pill[aria-checked="true"]{border-color:var(--accent);background:#1b2a22}
+.guide-pill[aria-checked="true"] small{color:var(--accent-text)}
+
+/* cross guide */
+.across{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+.across h2{margin:0 0 .5rem;font-family:var(--serif);font-size:1rem}
+.across-list{display:grid;grid-template-columns:1fr;gap:.45rem}
+@media (min-width:760px){.across-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.across-item{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;min-height:44px;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg2);text-align:left}
+.across-item:hover{border-color:var(--accent)}
+.across-item b{font-size:.85rem}
+.across-item span{font-size:.85rem;color:var(--muted)}
+.across-item em{font-style:normal;font-size:.75rem;font-weight:600;color:var(--accent-text)}
+
+/* chips */
+.chips{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem .1rem .5rem;scrollbar-width:thin;scroll-snap-type:x proximity}
+.chip{flex:0 0 auto;min-height:44px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:500;font-size:.9rem;white-space:nowrap;scroll-snap-align:start}
+.chip b{font-family:var(--mono);color:var(--text);margin-right:.35rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip[aria-pressed="true"] b{color:var(--on-accent)}
+
+/* results */
+.summary{margin:0;color:var(--muted);font-size:.95rem}
+.summary strong{color:var(--text)}
+.group{display:flex;flex-direction:column;gap:.7rem}
+.group-head{display:flex;align-items:baseline;gap:.6rem;margin:.6rem 0 0}
+.group-head h2{margin:0;font-family:var(--serif);font-size:1.15rem}
+.group-head .count{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:.75rem}
+@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1120px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:.9rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.card.close{border-left-color:var(--near)}
+.card-top{display:flex;gap:.7rem;align-items:flex-start}
+.code{flex:0 0 auto;min-width:2.9rem;text-align:center;padding:.3rem .4rem;border-radius:8px;background:#120e0b;border:1px solid var(--line);font-family:var(--mono);font-weight:600;font-size:.9rem}
+.card h3{margin:0;font-family:var(--serif);font-size:1.05rem;line-height:1.2}
+.card .cat{margin:.15rem 0 0;color:var(--muted);font-size:.82rem}
+.miss-line{margin:0;font-size:.88rem;color:var(--near)}
+.card-foot{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.card-foot a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:600}
+.empty{text-align:center;padding:2rem 1rem;color:var(--muted)}
+.empty h2{color:var(--text);font-family:var(--serif);margin:0 0 .4rem;font-size:1.25rem}
+.empty p{margin:0 auto .9rem;max-width:34rem}
+details.varies{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.varies summary{min-height:48px;display:flex;align-items:center;gap:.6rem;padding:0 1rem;cursor:pointer;font-family:var(--serif);font-weight:700;list-style:none}
+details.varies summary::-webkit-details-marker{display:none}
+details.varies summary::before{content:"+";font-family:var(--mono);color:var(--accent-text);width:1rem}
+details.varies[open] summary::before{content:"-"}
+.varies-body{padding:0 1rem 1rem;color:var(--muted);font-size:.92rem}
+.varies-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:.2rem}
+@media (min-width:760px){.varies-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.varies-list a{display:flex;gap:.6rem;align-items:center;min-height:44px;text-decoration:none;color:var(--text)}
+.varies-list a span{font-family:var(--mono);color:var(--muted);min-width:2.6rem}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:.65rem}
+.bar-row{display:flex;flex-direction:column;gap:.3rem}
+.bar-label{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font-size:.85rem}
+.bar-label .lhs{display:inline-flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.bar-label .k{font-weight:600;letter-spacing:.04em}
+.bar-label .rng{font-family:var(--mono);color:var(--muted);font-size:.8rem}
+.bar-label .val{font-family:var(--mono);font-weight:600}
+.st{display:inline-flex;align-items:center;gap:.3rem;min-height:24px;padding:0 .5rem;border-radius:999px;font-size:.74rem;font-weight:600;border:1px solid currentColor}
+.st::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
+.st.in{color:var(--accent-text)}
+.st.near{color:var(--near)}
+.st.far{color:var(--far)}
+.st.none{color:var(--muted);border-style:dashed}
+.track{position:relative;height:14px;border-radius:999px;background:#120e0b;border:1px solid var(--line)}
+.band{position:absolute;top:2px;bottom:2px;border-radius:999px;background:rgba(40,150,100,.55)}
+.band.srm{box-shadow:inset 0 0 0 1px rgba(244,236,224,.35)}
+.mark{position:absolute;top:-5px;width:4px;height:22px;margin-left:-2px;border-radius:3px;background:var(--text);box-shadow:0 0 0 2px var(--bg)}
+.mark.near{background:var(--near)}
+.mark.far{background:var(--far)}
+.mark.swatch{width:16px;height:22px;margin-left:-8px;border:2px solid var(--text);box-shadow:0 0 0 2px var(--bg)}
+.mark.edge-l::after,.mark.edge-r::after{position:absolute;top:2px;font-size:.7rem;font-weight:700;color:var(--text)}
+.mark.edge-l::after{content:"<";left:-12px}
+.mark.edge-r::after{content:">";right:-12px}
+
+/* judge */
+.judge{display:grid;grid-template-columns:1fr;gap:1rem}
+@media (min-width:900px){.judge{grid-template-columns:minmax(0,22rem) minmax(0,1fr);align-items:start}}
+.style-list{margin-top:.6rem;max-height:min(46vh,26rem);overflow:auto;display:flex;flex-direction:column;gap:.25rem;padding-right:.2rem}
+.style-opt{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:.35rem .6rem;border-radius:10px;border:1px solid transparent;background:transparent;text-align:left}
+.style-opt span{font-family:var(--mono);color:var(--muted);min-width:2.6rem;font-size:.85rem}
+.style-opt:hover{background:var(--surface2)}
+.style-opt[aria-selected="true"]{border-color:var(--accent);background:#1b2a22}
+.style-opt em{margin-left:auto;font-style:normal;font-size:.72rem;color:var(--muted)}
+.verdict h2{font-family:var(--serif);font-size:clamp(1.3rem,5vw,1.75rem);line-height:1.15;margin:.2rem 0 .3rem}
+.verdict .kicker{margin:0;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.verdict .sub{margin:0 0 1rem;color:var(--muted)}
+.verdict.in h2{color:var(--accent-text)}
+.verdict.close h2{color:var(--near)}
+.verdict.out h2{color:var(--far)}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,6,4,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:36rem;max-height:88dvh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:1rem clamp(1rem,4vw,1.4rem) calc(1rem + env(safe-area-inset-bottom))}
+@media (min-width:640px){.modal{align-items:center;padding:1rem}.sheet{border-radius:18px}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}
+.sheet h2{margin:0;font-family:var(--serif);font-size:1.25rem}
+.sheet h3{margin:1.1rem 0 .4rem;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.batch{border:1px solid var(--line);border-radius:12px;padding:.7rem;margin-bottom:.55rem;background:var(--bg2)}
+.batch-name{font-weight:600;margin:0}
+.batch-meta{margin:.1rem 0 .5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.batch-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.batch-actions .text-in{flex-basis:100%}
+.sheet p{color:var(--muted);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translate(-50%,150%);z-index:60;background:var(--text);color:var(--bg);padding:.7rem 1.1rem;border-radius:999px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .25s ease;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);padding:1.2rem clamp(.85rem,3.5vw,2rem) calc(1.2rem + env(safe-area-inset-bottom));color:var(--muted);font-size:.85rem}
+footer p{margin:.2rem 0}
+footer a{display:inline-block;min-height:24px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="top-inner wrap">
+    <div class="brand">
+      <a class="back" href="https://augustineiacopelli.github.io/appaday/">AppADay 209</a>
+      <h1>BJCP Style <span>Finder</span></h1>
+    </div>
+    <div class="actions">
+      <div class="seg" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" id="mode-find" aria-selected="true" aria-controls="find-view">Find</button>
+        <button type="button" role="tab" id="mode-judge" aria-selected="false" aria-controls="judge-view">Judge</button>
+      </div>
+      <button type="button" class="icon-btn" id="share-btn" aria-label="Share these numbers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="gear-btn" aria-label="Saved batches and settings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panel inputs wrap" aria-labelledby="inputs-title">
+    <div class="panel-head">
+      <h2 id="inputs-title">Your beer</h2>
+      <button type="button" class="link-btn" id="clear-btn">Clear</button>
+    </div>
+    <div class="fields">
+      <div class="field" data-key="og">
+        <div class="field-top"><label for="in-og">OG</label></div>
+        <input id="in-og" inputmode="decimal" autocomplete="off" placeholder="1.050" aria-describedby="hint-og">
+        <div class="hint" id="hint-og">Original gravity</div>
+      </div>
+      <div class="field" data-key="fg">
+        <div class="field-top"><label for="in-fg">FG</label></div>
+        <input id="in-fg" inputmode="decimal" autocomplete="off" placeholder="1.010" aria-describedby="hint-fg">
+        <div class="hint" id="hint-fg">Final gravity</div>
+      </div>
+      <div class="field" data-key="ibu">
+        <div class="field-top"><label for="in-ibu">IBU</label></div>
+        <input id="in-ibu" inputmode="decimal" autocomplete="off" placeholder="35" aria-describedby="hint-ibu">
+        <div class="hint" id="hint-ibu">Bitterness</div>
+      </div>
+      <div class="field" data-key="srm">
+        <div class="field-top"><label for="in-srm">SRM</label></div>
+        <input id="in-srm" inputmode="decimal" autocomplete="off" placeholder="8" aria-describedby="hint-srm">
+        <div class="hint" id="hint-srm">Color</div>
+      </div>
+      <div class="field span2" data-key="abv">
+        <div class="field-top"><label for="in-abv">ABV %</label><button type="button" class="tag" id="abv-tag" hidden></button></div>
+        <input id="in-abv" inputmode="decimal" autocomplete="off" placeholder="5.2" aria-describedby="hint-abv">
+        <div class="hint" id="hint-abv">Alcohol by volume</div>
+      </div>
+    </div>
+    <div class="save-row">
+      <button type="button" class="btn" id="save-open">Save batch</button>
+      <div class="save-form" id="save-form" hidden>
+        <label class="sr-only" for="save-name">Batch name</label>
+        <input id="save-name" maxlength="60" placeholder="Batch name" autocomplete="off">
+        <button type="button" class="btn primary" id="save-confirm">Save</button>
+        <button type="button" class="btn" id="save-cancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="guides wrap" aria-labelledby="guides-label">
+    <div class="guides-head"><span class="guides-label" id="guides-label">Guidelines</span><span class="guide-note" id="guide-note"></span></div>
+    <div class="guide-pills" id="guide-pills" role="radiogroup" aria-labelledby="guides-label"></div>
+  </section>
+
+  <nav class="chips wrap" id="chips" aria-label="Filter by category"></nav>
+
+  <section id="find-view" class="wrap group" aria-live="polite"></section>
+
+  <section id="judge-view" class="wrap judge" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Judge against</h2></div>
+      <label class="sr-only" for="style-filter">Filter styles</label>
+      <input class="text-in" id="style-filter" type="search" placeholder="Search by name or number" autocomplete="off" style="width:100%">
+      <div class="style-list" id="style-list" role="listbox" aria-label="Styles"></div>
+    </div>
+    <div class="panel verdict" id="verdict" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://augustineiacopelli.github.io/appaday/">Back to the AppADay portfolio</a></p>
+    <p>BJCP vital statistics are from the BJCP Beer Style Guidelines (2021, 2015 and 2008 editions), copyright BJCP, Inc., used for judge training and reference. 2021 data via the JSON version by Andrew Scholer (<a href="https://github.com/ascholer/bjcp-styleview" rel="noopener">bjcp-styleview</a>), 2015 via the XML version by Phil Murray (<a href="https://github.com/meanphil/bjcp-guidelines-2015" rel="noopener">bjcp-guidelines-2015</a>), both linked from the <a href="https://www.bjcp.org/stylecenter.php" rel="noopener">BJCP style center</a>, and 2008 via the <a href="https://github.com/Brewtarget/brewtarget" rel="noopener">Brewtarget</a> style table, checked against legacy.bjcp.org.</p>
+    <p>Vital statistics from the 2026 Brewers Association Beer Style Guidelines, used with permission of Brewers Association. Descriptions are not reproduced here; every style links to its full entry.</p>
+  </div>
+</footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="sheet-head">
+      <h2 id="modal-title">Saved batches</h2>
+      <button type="button" class="icon-btn" id="modal-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="batch-list"></div>
+    <h3>How matching works</h3>
+    <p>A stat is in range when it sits inside the style's published range, ends included. A miss counts as just outside when the gap is no more than half the width of that range; for an open ended range such as SRM 40 and up, half of the lower bound stands in for the width. Styles that fit every stat you entered are listed first, those checked on more of your numbers and nearest the middle of each range on top. Close styles hit at least one stat and miss the rest only narrowly. A stat a guide publishes no range for is skipped for that style. ABV is worked out from OG and FG as (OG minus FG) times 131.25 unless you override it.</p>
+    <p>Styles whose numbers come from a base style or type, that publish fewer than three numbers, or whose published ranges take in nearly any beer (fruit, pumpkin, honey and session catch alls in the BA guide) are listed under Stats vary and never scored. Specialty IPA types and the 2015 Kellerbier types are scored on their own numbers.</p>
+    <h3>The guidelines</h3>
+    <p>BJCP 2021 is the current BJCP beer guide and the default. BJCP 2015 and 2008 are the earlier editions, kept for older recipes, scoresheets and study; their numbering differs, so a code like 14B means a different beer in each. BA 2026 is the Brewers Association guide behind GABF and the World Beer Cup, organized by origin and family rather than numbered.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="core">
+var GUIDE_DATA = {
+bjcp2021: { cats: [[1,"Standard American Beer"],[2,"International Lager"],[3,"Czech Lager"],[4,"Pale Malty European Lager"],[5,"Pale Bitter European Beer"],[6,"Amber Malty European Lager"],[7,"Amber Bitter European Beer"],[8,"Dark European Lager"],[9,"Strong European Beer"],[10,"German Wheat Beer"],[11,"British Bitter"],[12,"Pale Commonwealth Beer"],[13,"Brown British Beer"],[14,"Scottish Ale"],[15,"Irish Beer"],[16,"Dark British Beer"],[17,"Strong British Ale"],[18,"Pale American Ale"],[19,"Amber and Brown American Beer"],[20,"American Porter and Stout"],[21,"IPA"],[22,"Strong American Ale"],[23,"European Sour Ale"],[24,"Belgian Ale"],[25,"Strong Belgian Ale"],[26,"Monastic Ale"],[27,"Historical Beer"],[28,"American Wild Ale"],[29,"Fruit Beer"],[30,"Spiced Beer"],[31,"Alternative Fermentables Beer"],[32,"Smoked Beer"],[33,"Wood Beer"],[34,"Specialty Beer"]], rows: [
+  ["1A","1A","American Light Lager",1,1.028,1.04,0.998,1.008,8,12,2,3,2.8,4.2],
+  ["1B","1B","American Lager",1,1.04,1.05,1.004,1.01,8,18,2,3.5,4.2,5.3],
+  ["1C","1C","Cream Ale",1,1.042,1.055,1.006,1.012,8,20,2,5,4.2,5.6],
+  ["1D","1D","American Wheat Beer",1,1.04,1.055,1.008,1.013,15,30,3,6,4,5.5],
+  ["2A","2A","International Pale Lager",2,1.042,1.05,1.008,1.012,18,25,2,6,4.5,6],
+  ["2B","2B","International Amber Lager",2,1.042,1.055,1.008,1.014,8,25,6,14,4.5,6],
+  ["2C","2C","International Dark Lager",2,1.044,1.056,1.008,1.012,8,20,14,30,4.2,6],
+  ["3A","3A","Czech Pale Lager",3,1.028,1.044,1.008,1.014,20,35,3,6,3,4.1],
+  ["3B","3B","Czech Premium Pale Lager",3,1.044,1.06,1.013,1.017,30,45,3.5,6,4.2,5.8],
+  ["3C","3C","Czech Amber Lager",3,1.044,1.06,1.013,1.017,20,35,10,16,4.4,5.8],
+  ["3D","3D","Czech Dark Lager",3,1.044,1.06,1.013,1.017,18,34,17,35,4.4,5.8],
+  ["4A","4A","Munich Helles",4,1.044,1.048,1.006,1.012,16,22,3,5,4.7,5.4],
+  ["4B","4B","Festbier",4,1.054,1.057,1.01,1.012,18,25,4,6,5.8,6.3],
+  ["4C","4C","Helles Bock",4,1.064,1.072,1.011,1.018,23,35,6,9,6.3,7.4],
+  ["5A","5A","German Leichtbier",5,1.026,1.034,1.006,1.01,15,28,1.5,4,2.4,3.6],
+  ["5B","5B","K\u00f6lsch",5,1.044,1.05,1.007,1.011,18,30,3.5,5,4.4,5.2],
+  ["5C","5C","German Helles Exportbier",5,1.05,1.058,1.008,1.015,20,30,4,6,5,6],
+  ["5D","5D","German Pils",5,1.044,1.05,1.008,1.013,22,40,2,4,4.4,5.2],
+  ["6A","6A","M\u00e4rzen",6,1.054,1.06,1.01,1.014,18,24,8,17,5.6,6.3],
+  ["6B","6B","Rauchbier",6,1.05,1.057,1.012,1.016,20,30,12,22,4.8,6],
+  ["6C","6C","Dunkles Bock",6,1.064,1.072,1.013,1.019,20,27,14,22,6.3,7.2],
+  ["7A","7A","Vienna Lager",7,1.048,1.055,1.01,1.014,18,30,9,15,4.7,5.5],
+  ["7B","7B","Altbier",7,1.044,1.052,1.008,1.014,25,50,9,17,4.3,5.5],
+  ["8A","8A","Munich Dunkel",8,1.048,1.056,1.01,1.016,18,28,17,28,4.5,5.6],
+  ["8B","8B","Schwarzbier",8,1.046,1.052,1.01,1.016,20,35,19,30,4.4,5.4],
+  ["9A","9A","Doppelbock",9,1.072,1.112,1.016,1.024,16,26,6,25,7,10],
+  ["9B","9B","Eisbock",9,1.078,1.12,1.02,1.035,25,35,17,30,9,14],
+  ["9C","9C","Baltic Porter",9,1.06,1.09,1.016,1.024,20,40,17,30,6.5,9.5],
+  ["10A","10A","Weissbier",10,1.044,1.053,1.008,1.014,8,15,2,6,4.3,5.6],
+  ["10B","10B","Dunkles Weissbier",10,1.044,1.057,1.008,1.014,10,18,14,23,4.3,5.6],
+  ["10C","10C","Weizenbock",10,1.064,1.09,1.015,1.022,15,30,6,25,6.5,9],
+  ["11A","11A","Ordinary Bitter",11,1.03,1.039,1.007,1.011,25,35,8,14,3.2,3.8],
+  ["11B","11B","Best Bitter",11,1.04,1.048,1.008,1.012,25,40,8,16,3.8,4.6],
+  ["11C","11C","Strong Bitter",11,1.048,1.06,1.01,1.016,30,50,8,18,4.6,6.2],
+  ["12A","12A","British Golden Ale",12,1.038,1.053,1.006,1.012,20,45,2,5,3.8,5],
+  ["12B","12B","Australian Sparkling Ale",12,1.038,1.05,1.004,1.006,20,35,4,7,4.5,6],
+  ["12C","12C","English IPA",12,1.05,1.07,1.01,1.015,40,60,6,14,5,7.5],
+  ["13A","13A","Dark Mild",13,1.03,1.038,1.008,1.013,10,25,14,25,3,3.8],
+  ["13B","13B","British Brown Ale",13,1.04,1.052,1.008,1.013,20,30,12,22,4.2,5.9],
+  ["13C","13C","English Porter",13,1.04,1.052,1.008,1.014,18,35,20,30,4,5.4],
+  ["14A","14A","Scottish Light",14,1.03,1.035,1.01,1.013,10,20,17,25,2.5,3.3],
+  ["14B","14B","Scottish Heavy",14,1.035,1.04,1.01,1.015,10,20,12,20,3.3,3.9],
+  ["14C","14C","Scottish Export",14,1.04,1.06,1.01,1.016,15,30,12,20,3.9,6],
+  ["15A","15A","Irish Red Ale",15,1.036,1.046,1.01,1.014,18,28,9,14,3.8,5],
+  ["15B","15B","Irish Stout",15,1.036,1.044,1.007,1.011,25,45,25,40,3.8,5],
+  ["15C","15C","Irish Extra Stout",15,1.052,1.062,1.01,1.014,35,50,30,40,5,6.5],
+  ["16A","16A","Sweet Stout",16,1.044,1.06,1.012,1.024,20,40,30,40,4,6],
+  ["16B","16B","Oatmeal Stout",16,1.045,1.065,1.01,1.018,25,40,22,40,4.2,5.9],
+  ["16C","16C","Tropical Stout",16,1.056,1.075,1.01,1.018,30,50,30,40,5.5,8],
+  ["16D","16D","Foreign Extra Stout",16,1.056,1.075,1.01,1.018,50,70,30,40,6.3,8],
+  ["17A","17A","British Strong Ale",17,1.055,1.08,1.015,1.022,30,60,8,22,5.5,8],
+  ["17B","17B","Old Ale",17,1.055,1.088,1.015,1.022,30,60,10,22,5.5,9],
+  ["17C","17C","Wee Heavy",17,1.07,1.13,1.018,1.04,17,35,14,25,6.5,10],
+  ["17D","17D","English Barley Wine",17,1.08,1.12,1.018,1.03,35,70,8,22,8,12],
+  ["18A","18A","Blonde Ale",18,1.038,1.054,1.008,1.013,15,28,3,6,3.8,5.5],
+  ["18B","18B","American Pale Ale",18,1.045,1.06,1.01,1.015,30,50,5,10,4.5,6.2],
+  ["19A","19A","American Amber Ale",19,1.045,1.06,1.01,1.015,25,40,10,17,4.5,6.2],
+  ["19B","19B","California Common",19,1.048,1.054,1.011,1.014,30,45,9,14,4.5,5.5],
+  ["19C","19C","American Brown Ale",19,1.045,1.06,1.01,1.016,20,30,18,35,4.3,6.2],
+  ["20A","20A","American Porter",20,1.05,1.07,1.012,1.018,25,50,22,40,4.8,6.5],
+  ["20B","20B","American Stout",20,1.05,1.075,1.01,1.022,35,75,30,40,5,7],
+  ["20C","20C","Imperial Stout",20,1.075,1.115,1.018,1.03,50,90,30,40,8,12],
+  ["21A","21A","American IPA",21,1.056,1.07,1.008,1.014,40,70,6,14,5.5,7.5],
+  ["21B","21B","Specialty IPA",21,{v:1}],
+  ["21B-REDIPA","21B","Specialty IPA: Red IPA",21,1.056,1.07,1.008,1.016,40,70,11,17,5.5,7.5],
+  ["21B-RYEIPA","21B","Specialty IPA: Rye IPA",21,1.056,1.075,1.008,1.014,50,75,6,14,5.5,8],
+  ["21B-BRUTIPA","21B","Specialty IPA: Brut IPA",21,1.046,1.057,0.99,1.004,20,30,2,4,6,7.5],
+  ["21B-BLACKIPA","21B","Specialty IPA: Black IPA",21,1.05,1.085,1.01,1.018,50,90,25,40,5.5,9],
+  ["21B-BROWNIPA","21B","Specialty IPA: Brown IPA",21,1.056,1.07,1.008,1.016,40,70,18,35,5.5,7.5],
+  ["21B-WHITEIPA","21B","Specialty IPA: White IPA",21,1.056,1.065,1.01,1.016,40,70,5,6,5.5,7],
+  ["21B-BELGIANIPA","21B","Specialty IPA: Belgian IPA",21,1.058,1.08,1.008,1.016,50,100,5,8,6.2,9.5],
+  ["21C","21C","Hazy IPA",21,1.06,1.085,1.01,1.015,25,60,3,7,6,9],
+  ["22A","22A","Double IPA",22,1.065,1.085,1.008,1.018,60,100,6,14,7.5,10],
+  ["22B","22B","American Strong Ale",22,1.062,1.09,1.014,1.024,50,100,7,18,6.3,10],
+  ["22C","22C","American Barleywine",22,1.08,1.12,1.016,1.03,50,100,9,18,8,12],
+  ["22D","22D","Wheatwine",22,1.08,1.12,1.016,1.03,30,60,6,14,8,12],
+  ["23A","23A","Berliner Weisse",23,1.028,1.032,1.003,1.006,3,8,2,3,2.8,3.8],
+  ["23B","23B","Flanders Red Ale",23,1.048,1.057,1.002,1.012,10,25,10,17,4.6,6.5],
+  ["23C","23C","Oud Bruin",23,1.04,1.074,1.008,1.012,20,25,17,22,4,8],
+  ["23D","23D","Lambic",23,1.04,1.054,1.001,1.01,0,10,3,6,5,6.5],
+  ["23E","23E","Gueuze",23,1.04,1.054,1,1.006,0,10,5,6,5,8],
+  ["23F","23F","Fruit Lambic",23,1.04,1.06,1,1.01,0,10,3,7,5,7],
+  ["23G","23G","Gose",23,1.036,1.056,1.006,1.01,5,12,3,4,4.2,4.8],
+  ["24A","24A","Witbier",24,1.044,1.052,1.008,1.012,8,20,2,4,4.5,5.5],
+  ["24B","24B","Belgian Pale Ale",24,1.048,1.054,1.01,1.014,20,30,8,14,4.8,5.5],
+  ["24C","24C","Bi\u00e8re de Garde",24,1.06,1.08,1.008,1.016,18,28,6,19,6,8.5],
+  ["25A","25A","Belgian Blond Ale",25,1.062,1.075,1.008,1.018,15,30,4,6,6,7.5],
+  ["25B","25B","Saison",25,1.048,1.065,1.002,1.008,20,35,5,22,3.5,9.5],
+  ["25C","25C","Belgian Golden Strong Ale",25,1.07,1.095,1.005,1.016,22,35,3,6,7.5,10.5],
+  ["26A","26A","Belgian Single",26,1.044,1.054,1.004,1.01,25,45,3,5,4.8,6],
+  ["26B","26B","Belgian Dubbel",26,1.062,1.075,1.008,1.018,15,25,10,17,6,7.6],
+  ["26C","26C","Belgian Tripel",26,1.075,1.085,1.008,1.014,20,40,4.5,7,7.5,9.5],
+  ["26D","26D","Belgian Dark Strong Ale",26,1.075,1.11,1.01,1.024,20,35,12,22,8,12],
+  ["27A","27","Historical Beer: Kellerbier",27,{v:1}],
+  ["27B","27","Historical Beer: Kentucky Common",27,1.044,1.055,1.01,1.018,15,30,11,20,4,5.5],
+  ["27C","27","Historical Beer: Lichtenhainer",27,1.032,1.04,1.004,1.008,5,12,3,6,3.5,4.7],
+  ["27D","27","Historical Beer: London Brown Ale",27,1.033,1.038,1.012,1.015,15,20,22,35,2.8,3.6],
+  ["27E","27","Historical Beer: Piwo Grodziskie",27,1.028,1.032,1.006,1.012,20,35,3,6,2.5,3.3],
+  ["27F","27","Historical Beer: Pre-Prohibition Lager",27,1.044,1.06,1.01,1.015,25,40,3,6,4.5,6],
+  ["27G","27","Historical Beer: Pre-Prohibition Porter",27,1.046,1.06,1.01,1.016,20,30,20,30,4.5,6],
+  ["27H","27","Historical Beer: Roggenbier",27,1.046,1.056,1.01,1.014,10,20,14,19,4.5,6],
+  ["27I","27","Historical Beer: Sahti",27,1.076,1.12,1.016,1.038,0,15,4,22,7,11],
+  ["28A","28A","Brett Beer",28,{v:1}],
+  ["28B","28B","Mixed-Fermentation Sour Beer",28,{v:1}],
+  ["28C","28C","Wild Specialty Beer",28,{v:1}],
+  ["28D","28D","Straight Sour Beer",28,1.048,1.065,1.006,1.013,3,8,2,3,4.5,7],
+  ["29A","29A","Fruit Beer",29,{v:1}],
+  ["29B","29B","Fruit and Spice Beer",29,{v:1}],
+  ["29C","29C","Specialty Fruit Beer",29,{v:1}],
+  ["29D","29D","Grape Ale",29,1.059,1.075,1.004,1.013,10,30,4,8,6,8.5],
+  ["30A","30A","Spice, Herb, or Vegetable Beer",30,{v:1}],
+  ["30B","30B","Autumn Seasonal Beer",30,{v:1}],
+  ["30C","30C","Winter Seasonal Beer",30,{v:1}],
+  ["30D","30D","Specialty Spice Beer",30,{v:1}],
+  ["31A","31A","Alternative Grain Beer",31,{v:1}],
+  ["31B","31B","Alternative Sugar Beer",31,{v:1}],
+  ["32A","32A","Classic Style Smoked Beer",32,{v:1}],
+  ["32B","32B","Specialty Smoked Beer",32,{v:1}],
+  ["33A","33A","Wood-Aged Beer",33,{v:1}],
+  ["33B","33B","Specialty Wood-Aged Beer",33,{v:1}],
+  ["34A","34A","Commercial Specialty Beer",34,{v:1}],
+  ["34B","34B","Mixed-Style Beer",34,{v:1}],
+  ["34C","34C","Experimental Beer",34,{v:1}]
+] },
+ba2026: { cats: [[1,"British Origin Ale"],[2,"Irish Origin Ale"],[3,"North American Origin Ale"],[4,"German Origin Ale"],[5,"Belgian and French Origin Ale"],[6,"Other Origin Ale"],[7,"Scottish Origin Ale"],[8,"European Origin Lager"],[9,"North American Origin Lager"],[10,"Other Origin Lager"],[11,"German Origin Lager"],[12,"Hybrid/Mixed Lagers or Ale"]], rows: [
+  ["BA941","Ale","Ordinary Bitter",1,1.033,1.038,1.006,1.012,20,35,5,12,3,4.2],
+  ["BA972","Ale","Special Bitter or Best Bitter",1,1.038,1.045,1.006,1.012,28,40,6,14,4.2,4.8],
+  ["BA892","Ale","Extra Special Bitter",1,1.046,1.06,1.01,1.016,30,45,8,17,4.8,5.8],
+  ["BA886","Ale","English-Style Summer Ale",1,1.036,1.05,1.006,1.012,20,30,3,6,3.7,5.1],
+  ["BA805","Ale","Classic English-Style Pale Ale",1,1.04,1.056,1.008,1.016,20,40,5,12,4.4,5.3],
+  ["BA863","Ale","British-Style India Pale Ale",1,1.046,1.064,1.012,1.018,35,63,6,14,4.5,7.1],
+  ["BA976","Ale","Strong Ale",1,1.06,1.125,1.014,1.04,30,60,8,21,7,11.3],
+  ["BA940","Ale","Old Ale",1,1.058,1.088,1.014,1.03,30,60,12,30,6.3,9.1],
+  ["BA885","Ale","English-Style Pale Mild Ale",1,1.03,1.036,1.004,1.008,10,20,6,9,3.4,4.4],
+  ["BA884","Ale","English-Style Dark Mild Ale",1,1.03,1.036,1.004,1.008,10,24,17,34,3.4,4.4],
+  ["BA883","Ale","English-Style Brown Ale",1,1.04,1.05,1.008,1.014,12,25,12,45,4.2,6],
+  ["BA864","Ale","Brown Porter",1,1.04,1.05,1.006,1.014,20,30,20,35,4.4,6],
+  ["BA957","Ale","Robust Porter",1,1.045,1.06,1.008,1.016,25,40,30,-1,5.1,6.6],
+  ["BA978","Ale","Sweet Stout or Cream Stout",1,1.045,1.056,1.012,1.02,15,25,40,-1,3.2,6.3],
+  ["BA939","Ale","Oatmeal Stout",1,1.038,1.056,1.008,1.02,20,40,20,-1,3.8,6.1],
+  ["BA862","Ale","British-Style Imperial Stout",1,1.08,1.1,1.02,1.03,45,65,20,35,7,12],
+  ["BA861","Ale","British-Style Barley Wine Ale",1,1.085,1.12,1.024,1.028,40,65,11,36,8.5,12.2],
+  ["BA921","Ale","Irish-Style Red Ale",2,1.04,1.048,1.01,1.014,20,28,11,18,4,4.8],
+  ["BA870","Ale","Classic Irish-Style Dry Stout",2,1.038,1.048,1.008,1.012,30,40,40,-1,4.1,5.3],
+  ["BA891","Ale","Export-Style Stout",2,1.052,1.072,1.008,1.02,30,60,40,-1,5.6,8],
+  ["BA914","Ale","Golden or Blonde Ale",3,1.045,1.054,1.008,1.016,15,25,3,7,4.1,5.1],
+  ["BA964","Ale","Session India Pale Ale",3,1.008,1.052,1.005,1.014,20,55,3,12,0.5,5],
+  ["BA812","Ale","American-Style Amber/Red Ale",3,1.048,1.058,1.01,1.018,25,45,8,18,4.4,6.1],
+  ["BA830","Ale","American-Style Pale Ale",3,1.044,1.05,1.008,1.014,30,50,4,7,4.4,5.4],
+  ["BA925","Ale","Juicy or Hazy Pale Ale",3,1.044,1.05,1.008,1.014,5,30,3,7,4.4,5.4],
+  ["BA834","Ale","American-Style Strong Pale Ale",3,1.05,1.058,1.006,1.01,40,50,3,8,5.6,6.4],
+  ["BA926","Ale","Juicy or Hazy Strong Pale Ale",3,1.05,1.058,1.01,1.018,15,40,3,8,5.6,6.4],
+  ["BA824","Ale","American-Style India Pale Ale",3,1.06,1.07,1.01,1.016,50,70,4,12,6.3,7.5],
+  ["BA924","Ale","Juicy or Hazy India Pale Ale",3,1.06,1.07,1.012,1.02,20,50,3,7,6.3,7.5],
+  ["BA810","Ale","American-Belgo-Style Ale",3,{v:1}],
+  ["BA815","Ale","American-Style Brown Ale",3,1.04,1.06,1.01,1.018,30,45,15,26,4.2,6.3],
+  ["BA814","Ale","American-Style Black Ale",3,1.056,1.075,1.012,1.018,40,70,35,-1,6.3,7.6],
+  ["BA833","Ale","American-Style Stout",3,1.05,1.075,1.01,1.022,35,60,40,-1,5.7,8],
+  ["BA822","Ale","American-Style Imperial Porter",3,1.08,1.1,1.02,1.03,35,50,40,-1,7,12],
+  ["BA823","Ale","American-Style Imperial Stout",3,1.08,1.1,1.02,1.03,50,80,40,-1,7,12],
+  ["BA881","Ale","Double Hoppy Red Ale",3,1.058,1.08,1.015,1.024,45,80,10,17,6.1,7.9],
+  ["BA918","Ale","Imperial Red Ale",3,1.08,1.1,1.02,1.028,55,85,10,17,8,10.6],
+  ["BA821","Ale","American-Style Imperial or Double India Pale Ale",3,1.067,1.087,1.009,1.016,65,100,2,7,7.6,10.6],
+  ["BA923","Ale","Juicy or Hazy Imperial or Double India Pale Ale",3,1.067,1.087,1.014,1.024,30,80,2,7,7.6,10.6],
+  ["BA813","Ale","American-Style Barley Wine Ale",3,1.09,1.12,1.024,1.028,60,100,11,18,8.5,12.2],
+  ["BA835","Ale","American-Style Wheat Wine Ale",3,1.088,1.12,1.024,1.032,45,85,5,-1,8.5,12.2],
+  ["BA966","Ale","Smoke Porter",3,{v:1}],
+  ["BA832","Ale","American-Style Sour Ale",3,{v:1}],
+  ["BA820","Ale","American-Style Fruited Sour Ale",3,{v:1}],
+  ["BA929","Ale","Kentucky Common Beer",3,1.04,1.055,1.01,1.018,15,30,11,20,4,5.5],
+  ["BA819","Ale","American-Style Fruit Beer",3,{v:1}],
+  ["BA982","Ale","West Coast-Style India Pale Ale",3,1.055,1.07,1.005,1.012,50,75,2,6,6.3,7.5],
+  ["BA904","Ale","German-Style Koelsch",4,1.042,1.048,1.006,1.01,22,30,3,6,4.8,5.3],
+  ["BA900","Ale","German-Style Altbier",4,1.044,1.052,1.008,1.014,25,52,11,19,4.6,5.6],
+  ["BA857","Ale","Berliner-Style Weisse",4,1.028,1.044,1.004,1.006,3,6,2,4,2.8,5],
+  ["BA930","Ale","Leipzig-Style Gose",4,1.036,1.056,1.008,1.012,5,15,2,7,4.4,5.4],
+  ["BA877","Ale","Contemporary-Style Gose",4,1.036,1.056,1.008,1.012,5,30,3,9,4.4,5.4],
+  ["BA969","Ale","South German-Style Hefeweizen",4,1.047,1.056,1.008,1.016,10,15,3,9,4.9,5.6],
+  ["BA970","Ale","South German-Style Kristal Weizen",4,1.047,1.056,1.008,1.016,10,15,3,9,4.9,5.6],
+  ["BA906","Ale","German-Style Leichtes Weizen",4,1.028,1.044,1.004,1.008,10,15,3.5,15,2.5,3.5],
+  ["BA967","Ale","South German-Style Bernsteinfarbenes Weizen",4,1.048,1.056,1.008,1.016,10,15,9,13,4.8,5.4],
+  ["BA968","Ale","South German-Style Dunkel Weizen",4,1.048,1.056,1.008,1.016,10,15,10,25,4.8,5.4],
+  ["BA971","Ale","South German-Style Weizenbock",4,1.066,1.08,1.016,1.028,15,35,4.5,30,7,9.5],
+  ["BA910","Ale","German-Style Rye Ale",4,1.047,1.056,1.008,1.016,10,15,4,25,4.9,5.6],
+  ["BA842","Ale","Bamberg-Style Weiss Rauchbier",4,1.047,1.056,1.008,1.016,10,15,4,18,4.9,5.6],
+  ["BA854","Ale","Belgian-Style Table Beer",5,1.008,1.023,1.002,1.008,5,15,5,50,0.5,2],
+  ["BA850","Ale","Belgian-Style Session Ale",5,1.018,1.04,1.002,1.01,5,35,null,null,2.1,5],
+  ["BA851","Ale","Belgian-Style Speciale Belge",5,1.04,1.054,1.008,1.014,20,30,4,12,5,6.2],
+  ["BA843","Ale","Belgian-Style Blonde Ale",5,1.054,1.068,1.01,1.014,15,40,2,7,6.3,7.9],
+  ["BA852","Ale","Belgian-Style Strong Blonde Ale",5,1.064,1.096,1.008,1.018,20,50,2,7,7.1,11.2],
+  ["BA853","Ale","Belgian-Style Strong Dark Ale",5,1.064,1.096,1.012,1.018,20,50,8,40,7.1,11.2],
+  ["BA844","Ale","Belgian-Style Dubbel",5,1.06,1.075,1.012,1.016,20,40,16,36,6.3,7.6],
+  ["BA855","Ale","Belgian-Style Tripel",5,1.063,1.092,1.008,1.014,20,50,4,9,7.1,10.1],
+  ["BA849","Ale","Belgian-Style Quadrupel",5,1.092,1.12,1.014,1.02,25,50,16,36,10,14.2],
+  ["BA856","Ale","Belgian-Style Witbier",5,1.038,1.05,1.008,1.014,10,17,2,4,4,5.5],
+  ["BA869","Ale","Classic French & Belgian-Style Saison",5,1.04,1.06,1.004,1.008,20,38,2,15,4.5,6.5],
+  ["BA975","Ale","Specialty Saison",5,1.04,1.08,1.005,1.014,20,40,3,20,5,9.3],
+  ["BA895","Ale","French-Style Bi\u00e8re de Garde",5,1.06,1.08,1.01,1.016,20,30,4,16,4.4,8],
+  ["BA845","Ale","Belgian-Style Flanders Oud Bruin or Oud Red Ale",5,1.044,1.056,1.008,1.016,5,18,12,25,4.8,6.6],
+  ["BA848","Ale","Belgian-Style Lambic",5,1.044,1.065,1,1.01,11,23,6,13,5,7.6],
+  ["BA979","Ale","Traditional Belgian-Style Gueuze",5,1.044,1.065,1,1.01,11,23,6,13,5,8],
+  ["BA876","Ale","Contemporary Belgian-Style Spontaneous Fermented Ale",5,1.044,1.072,1.004,1.016,11,23,6,40,5,8.9],
+  ["BA303","Ale","Other Belgian-Style Ale",5,{v:1}],
+  ["BA846","Ale","Belgian-Style Fruit Beer",5,{v:1}],
+  ["BA915","Ale","Grodziskie",6,1.031,1.034,1.009,1.012,20,30,3,6,2.5,3.3],
+  ["BA808","Ale","Adambier",6,1.07,1.09,1.01,1.02,30,50,15,35,9,11],
+  ["BA882","Ale","Dutch-Style Kuit, Kuyt or Koyt",6,1.05,1.08,1.006,1.015,25,35,5,12.5,4.7,7.9],
+  ["BA919","Ale","International-Style Pale Ale",6,1.04,1.06,1.006,1.014,20,42,5,12,4.4,6.6],
+  ["BA868","Ale","Classic Australian-Style Pale Ale",6,1.04,1.052,1.004,1.01,15,35,3,10,4,6],
+  ["BA837","Ale","Australian-Style Pale Ale",6,1.04,1.052,1.006,1.01,15,40,3,9,4,6],
+  ["BA937","Ale","New Zealand-Style Pale Ale",6,1.04,1.052,1.006,1.01,15,40,3,9,4,6],
+  ["BA936","Ale","New Zealand-Style India Pale Ale",6,1.06,1.07,1.01,1.016,50,70,3,8,6.3,7.5],
+  ["BA894","Ale","Finnish-Style Sahti",6,1.06,1.09,1.016,1.04,3,16,4,12,7,8.5],
+  ["BA977","Ale","Swedish-Style Gotlandsdricke",6,1.04,1.05,1.01,1.014,15,25,4,12,5.5,6.5],
+  ["BA859","Ale","Breslau-Style Schoeps",6,1.067,1.072,1.016,1.024,20,30,2,40,6,7],
+  ["BA962","Ale","Scottish-Style Light Ale",7,1.03,1.035,1.006,1.01,9,20,6,15,2.8,3.5],
+  ["BA961","Ale","Scottish-Style Heavy Ale",7,1.035,1.04,1.01,1.014,12,20,8,30,3.5,4.1],
+  ["BA960","Ale","Scottish-Style Export Ale",7,1.04,1.05,1.01,1.018,15,25,9,19,4.1,6],
+  ["BA959","Ale","Scotch Ale or Wee Heavy",7,1.072,1.085,1.016,1.028,25,35,15,30,6.6,8.5],
+  ["BA858","Lager","Czech-Style Pale Lager",8,1.044,1.052,1.009,1.014,22,40,4,7,4.6,5.1],
+  ["BA981","Lager","Vienna-Style Lager",8,1.046,1.056,1.008,1.018,20,26,6,18,4.8,5.4],
+  ["BA838","Lager","Baltic-Style Porter",8,1.072,1.092,1.016,1.022,35,40,30,-1,7.6,9.3],
+  ["BA1000","Lager","Czech-Style Amber Lager",8,1.044,1.06,1.009,1.017,20,35,10,17,4.4,5.8],
+  ["BA1001","Lager","Czech-Style Dark Lager",8,1.044,1.06,1.009,1.015,18,35,35,-1,4.4,5.8],
+  ["BA922","Lager","Italian-Style Pilsener",8,1.044,1.052,1.006,1.013,25,50,3,4,4.5,5.3],
+  ["BA826","Lager","American-Style Lager",9,1.04,1.048,1.006,1.012,5,15,2,4,4.1,5.1],
+  ["BA873","Lager","Contemporary American-Style Lager",9,1.04,1.048,1.006,1.012,5,16,2,4,4.1,5.1],
+  ["BA827","Lager","American-Style Light Lager",9,1.024,1.04,0.992,1.008,4,10,1.5,4,3.5,4.4],
+  ["BA874","Lager","Contemporary American-Style Light Lager",9,1.024,1.04,0.992,1.008,5,20,1.5,12,3.5,4.4],
+  ["BA831","Lager","American-Style Pilsener",9,1.045,1.06,1.012,1.018,25,40,3,6,4.9,6],
+  ["BA875","Lager","Contemporary American-Style Pilsener",9,1.045,1.053,1.01,1.018,25,50,3,6,4.9,6],
+  ["BA825","Lager","American-Style India Pale Lager",9,1.05,1.065,1.006,1.016,50,70,2.5,6,5.6,7.9],
+  ["BA829","Lager","American-Style Malt Liquor",9,1.05,1.06,1.004,1.01,12,23,2,6,6.3,7.6],
+  ["BA811","Lager","American-Style Amber Lager",9,1.042,1.056,1.01,1.018,18,30,6,14,4.8,5.4],
+  ["BA828","Lager","American-Style Maerzen/Oktoberfest",9,1.05,1.06,1.012,1.02,20,30,4,15,5.1,6],
+  ["BA817","Lager","American-Style Dark Lager",9,1.04,1.05,1.008,1.012,14,24,14,40,4.1,5.6],
+  ["BA1002","Lager","Mexican-Style Light Lager",9,1.026,1.044,1.003,1.01,8,17,2,3,3.2,4.2],
+  ["BA1003","Lager","Mexican-Style Pale Lager",9,1.045,1.05,1.008,1.012,15,22,3,5,4.5,5],
+  ["BA1004","Lager","Mexican-Style Amber Lager",9,1.045,1.052,1.01,1.012,12,25,7,15,4,5.5],
+  ["BA1006","Lager","Mexican-Style Dark Lager",9,1.048,1.053,1.009,1.012,12,28,16,30,4.5,5.8],
+  ["BA1007","Lager","West Coast-Style Pilsener",9,1.05,1.057,1.005,1.012,30,50,2.5,6.5,5,6],
+  ["BA836","Lager","International Light Lager",10,1.038,1.046,1.006,1.01,9,18,2,5,4.1,5.1],
+  ["BA920","Lager","International-Style Pilsener",10,1.04,1.052,1.008,1.014,15,40,3,6,4.6,5.3],
+  ["BA947","Lager","Rice Lager",10,1.04,1.052,1.004,1.008,15,30,2,6,4,6],
+  ["BA905","Lager","German-Style Leichtbier",11,1.026,1.034,1.006,1.01,16,24,2,4,2.5,3.7],
+  ["BA909","Lager","German-Style Pilsener",11,1.044,1.052,1.006,1.012,25,50,3,4,4.6,5.3],
+  ["BA935","Lager","Munich-Style Helles",11,1.044,1.048,1.008,1.012,15,25,2.5,5,4.8,5.6],
+  ["BA880","Lager","Dortmunder/European-Style Export",11,1.05,1.057,1.01,1.014,23,30,3,6,5.1,6.1],
+  ["BA806","Lager","Franconian-Style Rotbier",11,1.046,1.056,1.012,1.018,22,28,6,18,4.8,5.4],
+  ["BA907","Lager","German-Style Maerzen",11,1.052,1.057,1.012,1.02,18,25,4,15,5.1,6],
+  ["BA908","Lager","German-Style Oktoberfest/Festbier",11,1.054,1.057,1.01,1.014,23,29,3,8,5.1,6.1],
+  ["BA934","Lager","Munich-Style Dunkel",11,1.048,1.056,1.014,1.018,16,25,15,25,4.8,5.3],
+  ["BA887","Lager","European-Style Dark Lager",11,1.048,1.056,1.014,1.018,20,35,15,40,4.8,5.3],
+  ["BA911","Lager","German-Style Schwarzbier",11,1.044,1.052,1.01,1.015,22,30,25,40,3.8,4.9],
+  ["BA840","Lager","Bamberg-Style Helles Rauchbier",11,1.044,1.05,1.008,1.012,18,25,4,5.5,4.8,5.6],
+  ["BA841","Lager","Bamberg-Style Maerzen Rauchbier",11,1.05,1.06,1.012,1.02,18,25,4,15,5.1,6],
+  ["BA839","Lager","Bamberg-Style Bock Rauchbier",11,1.066,1.074,1.018,1.024,20,30,20,30,6.3,7.6],
+  ["BA903","Lager","German-Style Heller Bock/Maibock",11,1.066,1.074,1.012,1.02,20,38,4,9,6.3,8.1],
+  ["BA980","Lager","Traditional German-Style Bock",11,1.066,1.074,1.018,1.024,20,30,20,30,6.3,7.6],
+  ["BA901","Lager","German-Style Doppelbock",11,1.074,1.08,1.014,1.02,17,27,12,30,6.6,7.9],
+  ["BA902","Lager","German-Style Eisbock",11,1.074,1.116,null,null,26,33,15,50,8.6,14.3],
+  ["BA847","Hybrid","Belgian-Style Fruit Lambic",12,1.036,1.072,1.008,1.016,10,15,null,null,4,9],
+  ["BA963","Hybrid","Session Beer",12,{v:1}],
+  ["BA816","Hybrid","American-Style Cream Ale",12,1.044,1.052,1.004,1.01,10,22,2,5,4.3,5.7],
+  ["BA865","Hybrid","California Common Beer",12,1.045,1.056,1.01,1.018,35,45,8,15,4.6,5.7],
+  ["BA300","Hybrid","American-Style Wheat Beer",12,1.036,1.056,1.004,1.016,10,35,2,22,3.5,5.6],
+  ["BA301","Hybrid","Kellerbier or Zwickelbier",12,{v:1}],
+  ["BA897","Hybrid","Fruit Wheat Beer",12,{v:1}],
+  ["BA893","Hybrid","Field Beer",12,{v:1}],
+  ["BA955","Hybrid","Pumpkin Spice Beer",12,{v:1}],
+  ["BA956","Hybrid","Pumpkin/Squash Beer",12,{v:1}],
+  ["BA867","Hybrid","Chocolate or Cocoa Beer",12,{v:1}],
+  ["BA871","Hybrid","Coffee Beer",12,{v:1}],
+  ["BA866","Hybrid","Chili Pepper Beer",12,{v:1}],
+  ["BA916","Hybrid","Herb and Spice Beer",12,{v:1}],
+  ["BA123","Hybrid","Specialty Beer",12,{v:1}],
+  ["BA974","Hybrid","Specialty Honey Beer",12,{v:1}],
+  ["BA958","Hybrid","Rye Beer",12,{v:1}],
+  ["BA860","Hybrid","Brett Beer",12,{v:1}],
+  ["BA933","Hybrid","Mixed-Culture Brett Beer",12,{v:1}],
+  ["BA912","Hybrid","Ginjo Beer or Sake-Yeast Beer",12,1.04,1.09,1.008,1.02,12,35,4,20,4.3,10.2],
+  ["BA896","Hybrid","Fresh Hop Beer",12,{v:1}],
+  ["BA986","Hybrid","Wood- and Barrel-Aged Sour Beer",12,{v:1}],
+  ["BA809","Hybrid","Aged Beer",12,{v:1}],
+  ["BA888","Hybrid","Experimental Beer",12,{v:1}],
+  ["BA889","Hybrid","Experimental India Pale Ale",12,{v:1}],
+  ["BA917","Hybrid","Historical Beer",12,{v:1}],
+  ["BA983","Hybrid","Wild Beer",12,{v:1}],
+  ["BA965","Hybrid","Smoke Beer",12,{v:1}],
+  ["BA948","Hybrid","Other Strong Ale or Lager",12,{v:1}],
+  ["BA913","Hybrid","Gluten-Free Beer",12,{v:1}],
+  ["BA938","Hybrid","Non-Alcohol Malt Beverage",12,{v:1}],
+  ["BA879","Hybrid","Dessert or Pastry Beer",12,1.08,1.12,1.02,1.06,20,65,13,40,7,13]
+] },
+bjcp2015: { cats: [[1,"Standard American Beer"],[2,"International Lager"],[3,"Czech Lager"],[4,"Pale Malty European Lager"],[5,"Pale Bitter European Beer"],[6,"Amber Malty European Lager"],[7,"Amber Bitter European Beer"],[8,"Dark European Lager"],[9,"Strong European Beer"],[10,"German Wheat Beer"],[11,"British Bitter"],[12,"Pale Commonwealth Beer"],[13,"Brown British Beer"],[14,"Scottish Ale"],[15,"Irish Beer"],[16,"Dark British Beer"],[17,"Strong British Ale"],[18,"Pale American Ale"],[19,"Amber And Brown American Beer"],[20,"American Porter And Stout"],[21,"IPA"],[22,"Strong American Ale"],[23,"European Sour Ale"],[24,"Belgian Ale"],[25,"Strong Belgian Ale"],[26,"Trappist Ale"],[27,"Historical Beer"],[28,"American Wild Ale"],[29,"Fruit Beer"],[30,"Spiced Beer"],[31,"Alternative Fermentables Beer"],[32,"Smoked Beer"],[33,"Wood Beer"],[34,"Specialty Beer"]], rows: [
+  ["1A","1A","American Light Lager",1,1.028,1.04,0.998,1.008,8,12,2,3,2.8,4.2],
+  ["1B","1B","American Lager",1,1.04,1.05,1.004,1.01,8,18,2,4,4.2,5.3],
+  ["1C","1C","Cream Ale",1,1.042,1.055,1.006,1.012,8,20,2.5,5,4.2,5.6],
+  ["1D","1D","American Wheat Beer",1,1.04,1.055,1.008,1.013,15,30,3,6,4,5.5],
+  ["2A","2A","International Pale Lager",2,1.042,1.05,1.008,1.012,18,25,2,6,4.6,6],
+  ["2B","2B","International Amber Lager",2,1.042,1.055,1.008,1.014,8,25,7,14,4.6,6],
+  ["2C","2C","International Dark Lager",2,1.044,1.056,1.008,1.012,8,20,14,22,4.2,6],
+  ["3A","3A","Czech Pale Lager",3,1.028,1.044,1.008,1.014,20,35,3,6,3,4.1],
+  ["3B","3B","Czech Premium Pale Lager",3,1.044,1.06,1.013,1.017,30,45,3.5,6,4.2,5.8],
+  ["3C","3C","Czech Amber Lager",3,1.044,1.06,1.013,1.017,20,35,10,16,4.4,5.8],
+  ["3D","3D","Czech Dark Lager",3,1.044,1.06,1.013,1.017,18,34,14,35,4.4,5.8],
+  ["4A","4A","Munich Helles",4,1.044,1.048,1.006,1.012,16,22,3,5,4.7,5.4],
+  ["4B","4B","Festbier",4,1.054,1.057,1.01,1.012,18,25,4,7,5.8,6.3],
+  ["4C","4C","Helles Bock",4,1.064,1.072,1.011,1.018,23,35,6,11,6.3,7.4],
+  ["5A","5A","German Leichtbier",5,1.026,1.034,1.006,1.01,15,28,2,5,2.4,3.6],
+  ["5B","5B","K\u00f6lsch",5,1.044,1.05,1.007,1.011,18,30,3.5,5,4.4,5.2],
+  ["5C","5C","German Helles Exportbier",5,1.048,1.056,1.01,1.015,20,30,4,7,4.8,6],
+  ["5D","5D","German Pils",5,1.044,1.05,1.008,1.013,22,40,2,5,4.4,5.2],
+  ["6A","6A","M\u00e4rzen",6,1.054,1.06,1.01,1.014,18,24,8,17,5.8,6.3],
+  ["6B","6B","Rauchbier",6,1.05,1.057,1.012,1.016,20,30,12,22,4.8,6],
+  ["6C","6C","Dunkles Bock",6,1.064,1.072,1.013,1.019,20,27,14,22,6.3,7.2],
+  ["7A","7A","Vienna Lager",7,1.048,1.055,1.01,1.014,18,30,9,15,4.7,5.5],
+  ["7B","7B","Altbier",7,1.044,1.052,1.008,1.014,25,50,11,17,4.3,5.5],
+  ["7C","7C","Kellerbier",7,{v:1}],
+  ["7C-PALEKELLERBIER","7C","Kellerbier: Pale Kellerbier",7,1.045,1.051,1.008,1.012,20,35,3,7,4.7,5.4],
+  ["7C-AMBERKELLERBIER","7C","Kellerbier: Amber Kellerbier",7,1.048,1.054,1.012,1.016,25,40,7,17,4.8,5.4],
+  ["8A","8A","Munich Dunkel",8,1.048,1.056,1.01,1.016,18,28,14,28,4.5,5.6],
+  ["8B","8B","Schwarzbier",8,1.046,1.052,1.01,1.016,20,30,17,30,4.4,5.4],
+  ["9A","9A","Doppelbock",9,1.072,1.112,1.016,1.024,16,26,6,25,7,10],
+  ["9B","9B","Eisbock",9,1.078,1.12,1.02,1.035,25,35,18,30,9,14],
+  ["9C","9C","Baltic Porter",9,1.06,1.09,1.016,1.024,20,40,17,30,6.5,9.5],
+  ["10A","10A","Weissbier",10,1.044,1.052,1.01,1.014,8,15,2,6,4.3,5.6],
+  ["10B","10B","Dunkles Weissbier",10,1.044,1.056,1.01,1.014,10,18,14,23,4.3,5.6],
+  ["10C","10C","Weizenbock",10,1.064,1.09,1.015,1.022,15,30,6,25,6.5,9],
+  ["11A","11A","Ordinary Bitter",11,1.03,1.039,1.007,1.011,25,35,8,14,3.2,3.8],
+  ["11B","11B","Best Bitter",11,1.04,1.048,1.008,1.012,25,40,8,16,3.8,4.6],
+  ["11C","11C","Strong Bitter",11,1.048,1.06,1.01,1.016,30,50,8,18,4.6,6.2],
+  ["12A","12A","British Golden Ale",12,1.038,1.053,1.006,1.012,20,45,2,6,3.8,5],
+  ["12B","12B","Australian Sparkling Ale",12,1.038,1.05,1.004,1.006,20,35,4,7,4.5,6],
+  ["12C","12C","English IPA",12,1.05,1.075,1.01,1.018,40,60,6,14,5,7.5],
+  ["13A","13A","Dark Mild",13,1.03,1.038,1.008,1.013,10,25,12,25,3,3.8],
+  ["13B","13B","British Brown Ale",13,1.04,1.052,1.008,1.013,20,30,12,22,4.2,5.4],
+  ["13C","13C","English Porter",13,1.04,1.052,1.008,1.014,18,35,20,30,4,5.4],
+  ["14A","14A","Scottish Light",14,1.03,1.035,1.01,1.013,10,20,17,22,2.5,3.2],
+  ["14B","14B","Scottish Heavy",14,1.035,1.04,1.01,1.015,10,20,13,22,3.2,3.9],
+  ["14C","14C","Scottish Export",14,1.04,1.06,1.01,1.016,15,30,13,22,3.9,6],
+  ["15A","15A","Irish Red Ale",15,1.036,1.046,1.01,1.014,18,28,9,14,3.8,5],
+  ["15B","15B","Irish Stout",15,1.036,1.044,1.007,1.011,25,45,25,40,4,4.5],
+  ["15C","15C","Irish Extra Stout",15,1.052,1.062,1.01,1.014,35,50,25,40,5.5,6.5],
+  ["16A","16A","Sweet Stout",16,1.044,1.06,1.012,1.024,20,40,30,40,4,6],
+  ["16B","16B","Oatmeal Stout",16,1.045,1.065,1.01,1.018,25,40,22,40,4.2,5.9],
+  ["16C","16C","Tropical Stout",16,1.056,1.075,1.01,1.018,30,50,30,40,5.5,8],
+  ["16D","16D","Foreign Extra Stout",16,1.056,1.075,1.01,1.018,50,70,30,40,6.3,8],
+  ["17A","17A","British Strong Ale",17,1.055,1.08,1.015,1.022,30,60,8,22,5.5,8],
+  ["17B","17B","Old Ale",17,1.055,1.088,1.015,1.022,30,60,10,22,5.5,9],
+  ["17C","17C","Wee Heavy",17,1.07,1.13,1.018,1.04,17,35,14,25,6.5,10],
+  ["17D","17D","English Barleywine",17,1.08,1.12,1.018,1.03,35,70,8,22,8,12],
+  ["18A","18A","Blonde Ale",18,1.038,1.054,1.008,1.013,15,28,3,6,3.8,5.5],
+  ["18B","18B","American Pale Ale",18,1.045,1.06,1.01,1.015,30,50,5,10,4.5,6.2],
+  ["19A","19A","American Amber Ale",19,1.045,1.06,1.01,1.015,25,40,10,17,4.5,6.2],
+  ["19B","19B","California Common",19,1.048,1.054,1.011,1.014,30,45,10,14,4.5,5.5],
+  ["19C","19C","American Brown Ale",19,1.045,1.06,1.01,1.016,20,30,18,35,4.3,6.2],
+  ["20A","20A","American Porter",20,1.05,1.07,1.012,1.018,25,50,22,40,4.8,6.5],
+  ["20B","20B","American Stout",20,1.05,1.075,1.01,1.022,35,75,30,40,5,7],
+  ["20C","20C","Imperial Stout",20,1.075,1.115,1.018,1.03,50,90,30,40,8,12],
+  ["21A","21A","American IPA",21,1.056,1.07,1.008,1.014,40,70,6,14,5.5,7.5],
+  ["21B","21B","Specialty IPA",21,{v:1}],
+  ["21B-REDIPA","21B","Specialty IPA: Red IPA",21,1.056,1.07,1.008,1.016,40,70,11,19,5.5,7.5],
+  ["21B-RYEIPA","21B","Specialty IPA: Rye IPA",21,1.056,1.075,1.008,1.014,50,75,6,14,5.5,8],
+  ["21B-BLACKIPA","21B","Specialty IPA: Black IPA",21,1.05,1.085,1.01,1.018,50,90,25,40,5.5,9],
+  ["21B-BROWNIPA","21B","Specialty IPA: Brown IPA",21,1.056,1.07,1.008,1.016,40,70,11,19,5.5,7.5],
+  ["21B-WHITEIPA","21B","Specialty IPA: White IPA",21,1.056,1.065,1.01,1.016,40,70,5,8,5.5,7],
+  ["21B-BELGIANIPA","21B","Specialty IPA: Belgian IPA",21,1.058,1.08,1.008,1.016,50,100,5,15,6.2,9.5],
+  ["22A","22A","Double IPA",22,1.065,1.085,1.008,1.018,60,120,6,14,7.5,10],
+  ["22B","22B","American Strong Ale",22,1.062,1.09,1.014,1.024,50,100,7,19,6.3,10],
+  ["22C","22C","American Barleywine",22,1.08,1.12,1.016,1.03,50,100,10,19,8,12],
+  ["22D","22D","Wheatwine",22,1.08,1.12,1.016,1.03,30,60,8,15,8,12],
+  ["23A","23A","Berliner Weisse",23,1.028,1.032,1.003,1.006,3,8,2,3,2.8,3.8],
+  ["23B","23B","Flanders Red Ale",23,1.048,1.057,1.002,1.012,10,25,10,16,4.6,6.5],
+  ["23C","23C","Oud Bruin",23,1.04,1.074,1.008,1.012,20,25,15,22,4,8],
+  ["23D","23D","Lambic",23,1.04,1.054,1.001,1.01,0,10,3,7,5,6.5],
+  ["23E","23E","Gueuze",23,1.04,1.06,1,1.006,0,10,3,7,5,8],
+  ["23F","23F","Fruit Lambic",23,1.04,1.06,1,1.01,0,10,3,7,5,7],
+  ["24A","24A","Witbier",24,1.044,1.052,1.008,1.012,8,20,2,4,4.5,5.5],
+  ["24B","24B","Belgian Pale Ale",24,1.048,1.054,1.01,1.014,20,30,8,14,4.8,5.5],
+  ["24C","24C","Bi\u00e8re de Garde",24,1.06,1.08,1.008,1.016,18,28,6,19,6,8.5],
+  ["25A","25A","Belgian Blond Ale",25,1.062,1.075,1.008,1.018,15,30,4,7,6,7.5],
+  ["25B","25B","Saison",25,1.048,1.065,1.002,1.008,20,35,5,14,3.5,5],
+  ["25C","25C","Belgian Golden Strong Ale",25,1.07,1.095,1.005,1.016,22,35,3,6,7.5,10.5],
+  ["26A","26A","Trappist Single",26,1.044,1.054,1.004,1.01,25,45,3,5,4.8,6],
+  ["26B","26B","Belgian Dubbel",26,1.062,1.075,1.008,1.018,15,25,10,17,6,7.6],
+  ["26C","26C","Belgian Tripel",26,1.075,1.085,1.008,1.014,20,40,4.5,7,7.5,9.5],
+  ["26D","26D","Belgian Dark Strong Ale",26,1.075,1.11,1.01,1.024,20,35,12,22,8,12],
+  ["27A","27","Historical Beer: Gose",27,1.036,1.056,1.006,1.01,5,12,3,4,4.2,4.8],
+  ["27B","27","Historical Beer: Kentucky Common",27,1.044,1.055,1.01,1.018,15,30,11,20,4,5.5],
+  ["27C","27","Historical Beer: Lichtenhainer",27,1.032,1.04,1.004,1.008,5,12,3,6,3.5,4.7],
+  ["27D","27","Historical Beer: London Brown Ale",27,1.033,1.038,1.012,1.015,15,20,22,35,2.8,3.6],
+  ["27E","27","Historical Beer: Piwo Grodziskie",27,1.028,1.032,1.006,1.012,20,35,3,6,2.5,3.3],
+  ["27F","27","Historical Beer: Pre-Prohibition Lager",27,1.044,1.06,1.01,1.015,25,40,3,6,4.5,6],
+  ["27G","27","Historical Beer: Pre-Prohibition Porter",27,1.046,1.06,1.01,1.016,20,30,18,30,4.5,6],
+  ["27H","27","Historical Beer: Roggenbier",27,1.046,1.056,1.01,1.014,10,20,14,19,4.5,6],
+  ["27I","27","Historical Beer: Sahti",27,1.076,1.12,1.016,1.02,7,15,4,22,7,11],
+  ["28A","28A","Brett Beer",28,{v:1}],
+  ["28B","28B","Mixed-Fermentation Sour Beer",28,{v:1}],
+  ["28C","28C","Wild Specialty Beer",28,{v:1}],
+  ["29A","29A","Fruit Beer",29,{v:1}],
+  ["29B","29B","Fruit and Spice Beer",29,{v:1}],
+  ["29C","29C","Specialty Fruit Beer",29,{v:1}],
+  ["30A","30A","Spice, Herb, or Vegetable Beer",30,{v:1}],
+  ["30B","30B","Autumn Seasonal Beer",30,{v:1}],
+  ["30C","30C","Winter Seasonal Beer",30,{v:1}],
+  ["31A","31A","Alternative Grain Beer",31,{v:1}],
+  ["31B","31B","Alternative Sugar Beer",31,{v:1}],
+  ["32A","32A","Classic Style Smoked Beer",32,{v:1}],
+  ["32B","32B","Specialty Smoked Beer",32,{v:1}],
+  ["33A","33A","Wood-Aged Beer",33,{v:1}],
+  ["33B","33B","Specialty Wood-Aged Beer",33,{v:1}],
+  ["34A","34A","Clone Beer",34,{v:1}],
+  ["34B","34B","Mixed-Style Beer",34,{v:1}],
+  ["34C","34C","Experimental Beer",34,{v:1}]
+] },
+bjcp2008: { cats: [[1,"Light Lager"],[2,"Pilsner"],[3,"European Amber Lager"],[4,"Dark Lager"],[5,"Bock"],[6,"Light Hybrid Beer"],[7,"Amber Hybrid Beer"],[8,"English Pale Ale"],[9,"Scottish and Irish Ale"],[10,"American Ale"],[11,"English Brown Ale"],[12,"Porter"],[13,"Stout"],[14,"India Pale Ale"],[15,"German Wheat and Rye Beer"],[16,"Belgian and French Ale"],[17,"Sour Ale"],[18,"Belgian Strong Ale"],[19,"Strong Ale"],[20,"Fruit Beer"],[21,"Spice/Herb/Vegetable Beer"],[22,"Smoke-flavored/Wood-aged Beer"],[23,"Specialty Beer"]], rows: [
+  ["1A","1A","Lite American Lager",1,1.028,1.04,0.998,1.008,8,12,2,3,2.8,4.2],
+  ["1B","1B","Standard American Lager",1,1.04,1.05,1.004,1.01,8,15,2,4,4.2,5.3],
+  ["1C","1C","Premium American Lager",1,1.046,1.056,1.008,1.012,15,25,2,6,4.6,6],
+  ["1D","1D","Munich Helles",1,1.045,1.051,1.008,1.012,16,22,3,5,4.7,5.4],
+  ["1E","1E","Dortmunder Export",1,1.048,1.056,1.01,1.015,23,30,4,6,4.8,6],
+  ["2A","2A","German Pilsner (Pils)",2,1.044,1.05,1.008,1.013,25,45,2,5,4.4,5.2],
+  ["2B","2B","Bohemian Pilsener",2,1.044,1.056,1.013,1.017,35,45,3.5,6,4.2,5.4],
+  ["2C","2C","Classic American Pilsner",2,1.044,1.06,1.01,1.015,25,40,3,6,4.5,6],
+  ["3A","3A","Vienna Lager",3,1.046,1.052,1.01,1.014,18,30,10,16,4.5,5.5],
+  ["3B","3B","Oktoberfest/M\u00e4rzen",3,1.05,1.057,1.012,1.016,20,28,7,14,4.8,5.7],
+  ["4A","4A","Dark American Lager",4,1.044,1.056,1.008,1.012,8,20,14,22,4.2,6],
+  ["4B","4B","Munich Dunkel",4,1.048,1.056,1.01,1.016,18,28,14,28,4.5,5.6],
+  ["4C","4C","Schwarzbier (Black Beer)",4,1.046,1.052,1.01,1.016,22,32,17,30,4.4,5.4],
+  ["5A","5A","Maibock/Helles Bock",5,1.064,1.072,1.011,1.018,23,35,6,11,6.3,7.4],
+  ["5B","5B","Traditional Bock",5,1.064,1.072,1.013,1.019,20,27,14,22,6.3,7.2],
+  ["5C","5C","Doppelbock",5,1.072,1.112,1.016,1.024,16,26,6,25,7,10],
+  ["5D","5D","Eisbock",5,1.078,1.12,1.02,1.035,25,35,18,30,9,14],
+  ["6A","6A","Cream Ale",6,1.042,1.055,1.006,1.012,15,20,3,5,4.2,5.6],
+  ["6B","6B","Blonde Ale",6,1.038,1.054,1.008,1.013,15,28,3,6,3.8,5.5],
+  ["6C","6C","K\u00f6lsch",6,1.044,1.05,1.007,1.011,20,30,4,5,4.4,5.2],
+  ["6D","6D","American Wheat or Rye Beer",6,1.04,1.055,1.008,1.013,15,30,3,6,4,5.5],
+  ["7A","7A","Northern German Altbier",7,1.046,1.054,1.01,1.015,25,40,13,19,4.5,5.2],
+  ["7B","7B","California Common Beer",7,1.048,1.054,1.011,1.014,30,45,10,14,4.5,5.5],
+  ["7C","7C","D\u00fcsseldorf Altbier",7,1.046,1.054,1.01,1.015,35,50,11,17,4.5,5.2],
+  ["8A","8A","Standard/Ordinary Bitter",8,1.032,1.04,1.007,1.011,25,35,4,14,3.2,3.8],
+  ["8B","8B","Special/Best/Premium Bitter",8,1.04,1.048,1.008,1.012,25,40,5,16,3.8,4.6],
+  ["8C","8C","Extra Special/Strong Bitter (English Pale Ale)",8,1.048,1.06,1.01,1.016,30,50,6,18,4.6,6.2],
+  ["9A","9A","Scottish Light 60/-",9,1.03,1.035,1.01,1.013,10,20,9,17,2.5,3.2],
+  ["9B","9B","Scottish Heavy 70/-",9,1.035,1.04,1.01,1.015,10,25,9,17,3.2,3.9],
+  ["9C","9C","Scottish Export 80/-",9,1.04,1.054,1.01,1.016,15,30,9,17,3.9,5],
+  ["9D","9D","Irish Red Ale",9,1.044,1.06,1.01,1.014,17,28,9,18,4,6],
+  ["9E","9E","Strong Scotch Ale",9,1.07,1.13,1.018,1.056,17,35,14,25,6.5,10],
+  ["10A","10A","American Pale Ale",10,1.045,1.06,1.01,1.015,30,45,5,14,4.5,6.2],
+  ["10B","10B","American Amber Ale",10,1.045,1.06,1.01,1.015,25,40,10,17,4.5,6.2],
+  ["10C","10C","American Brown Ale",10,1.045,1.06,1.01,1.016,20,40,18,35,4.3,6.2],
+  ["11A","11A","Mild",11,1.03,1.038,1.008,1.013,10,25,12,25,2.8,4.5],
+  ["11B","11B","Southern English Brown",11,1.033,1.042,1.011,1.014,12,20,19,35,2.8,4.1],
+  ["11C","11C","Northern English Brown Ale",11,1.04,1.052,1.008,1.014,20,30,12,22,4.2,5.4],
+  ["12A","12A","Brown Porter",12,1.04,1.052,1.008,1.014,18,35,20,30,4,5.4],
+  ["12B","12B","Robust Porter",12,1.048,1.065,1.012,1.016,25,50,22,35,4.8,6.5],
+  ["12C","12C","Baltic Porter",12,1.06,1.09,1.016,1.024,20,40,17,30,5.5,9.5],
+  ["13A","13A","Dry Stout",13,1.036,1.05,1.007,1.011,30,45,25,40,4,5],
+  ["13B","13B","Sweet Stout",13,1.044,1.06,1.012,1.024,20,40,30,40,4,6],
+  ["13C","13C","Oatmeal Stout",13,1.048,1.065,1.01,1.018,25,40,22,40,4.2,5.9],
+  ["13D","13D","Foreign Extra Stout",13,1.056,1.075,1.01,1.018,30,70,30,40,5.5,8],
+  ["13E","13E","American Stout",13,1.05,1.075,1.01,1.022,35,75,30,40,5,7],
+  ["13F","13F","Russian Imperial Stout",13,1.075,1.115,1.018,1.03,50,90,30,40,8,12],
+  ["14A","14A","English IPA",14,1.05,1.075,1.01,1.018,40,60,8,14,5,7.5],
+  ["14B","14B","American IPA",14,1.056,1.075,1.01,1.018,40,70,6,15,5.5,7.5],
+  ["14C","14C","Imperial IPA",14,1.07,1.09,1.01,1.02,60,120,8,15,7.5,10],
+  ["15A","15A","Weizen/Weissbier",15,1.044,1.052,1.01,1.014,8,15,2,8,4.3,5.6],
+  ["15B","15B","Dunkelweizen",15,1.044,1.056,1.01,1.014,10,18,14,23,4.3,5.6],
+  ["15C","15C","Weizenbock",15,1.064,1.09,1.015,1.022,15,30,12,25,6.5,8],
+  ["15D","15D","Roggenbier (German Rye Beer)",15,1.046,1.056,1.01,1.014,10,20,14,19,4.5,6],
+  ["16A","16A","Witbier",16,1.044,1.052,1.008,1.012,10,20,2,4,4.5,5.5],
+  ["16B","16B","Belgian Pale Ale",16,1.048,1.054,1.01,1.014,20,30,8,14,4.8,5.5],
+  ["16C","16C","Saison",16,1.048,1.065,1.002,1.012,20,35,5,14,5,7],
+  ["16D","16D","Bi\u00e8re de Garde",16,1.06,1.08,1.008,1.016,18,28,6,19,6,8.5],
+  ["16E","16E","Belgian Specialty Ale",16,{v:1}],
+  ["17A","17A","Berliner Weisse",17,1.028,1.032,1.003,1.006,3,8,2,3,2.8,3.8],
+  ["17B","17B","Flanders Red Ale",17,1.048,1.057,1.002,1.012,10,25,10,16,4.6,6.5],
+  ["17C","17C","Flanders Brown Ale/Oud Bruin",17,1.04,1.074,1.008,1.012,20,25,15,22,4,8],
+  ["17D","17D","Straight (Unblended) Lambic",17,1.04,1.054,1.001,1.01,0,0,3,7,5,6.5],
+  ["17E","17E","Gueuze",17,1.04,1.06,1,1.006,0,0,3,7,5,8],
+  ["17F","17F","Fruit Lambic",17,1.04,1.06,1,1.01,0,0,3,7,5,7],
+  ["18A","18A","Belgian Blond Ale",18,1.062,1.075,1.008,1.018,15,30,4,7,6,7.5],
+  ["18B","18B","Belgian Dubbel",18,1.062,1.075,1.008,1.018,15,25,10,17,6.3,7.6],
+  ["18C","18C","Belgian Tripel",18,1.075,1.085,1.008,1.014,20,40,4.5,7,7.5,9.5],
+  ["18D","18D","Belgian Golden Strong Ale",18,1.07,1.095,1.005,1.016,22,35,3,6,7.5,10.5],
+  ["18E","18E","Belgian Dark Strong Ale",18,1.075,1.11,1.01,1.024,20,30,12,22,8,11],
+  ["19A","19A","Old Ale",19,1.06,1.09,1.015,1.022,30,60,10,22,6,9],
+  ["19B","19B","English Barleywine",19,1.08,1.12,1.018,1.03,35,70,8,22,8,12],
+  ["19C","19C","American Barleywine",19,1.08,1.12,1.016,1.03,50,120,10,19,8,12],
+  ["20","20","Fruit Beer",20,{v:1}],
+  ["21A","21A","Spice, Herb, or Vegetable Beer",21,{v:1}],
+  ["21B","21B","Christmas/Winter Specialty Spiced Beer",21,{v:1}],
+  ["22A","22A","Classic Rauchbier",22,1.05,1.057,1.012,1.016,20,30,12,22,4.8,6],
+  ["22B","22B","Other Smoked Beer",22,{v:1}],
+  ["22C","22C","Wood-Aged Beer",22,{v:1}],
+  ["23","23","Specialty Beer",23,{v:1}]
+] }
+};
+
+var STAT_KEYS = ["og", "fg", "ibu", "srm", "abv"];
+var STAT_META = {
+  og:  { label: "OG",  eps: 0.002, dec: 3, lo: 0.98, hi: 1.2,  unit: "" },
+  fg:  { label: "FG",  eps: 0.002, dec: 3, lo: 0.98, hi: 1.12, unit: "" },
+  ibu: { label: "IBU", eps: 2,     dec: 0, lo: 0,    hi: 200,  unit: "" },
+  srm: { label: "SRM", eps: 1,     dec: 1, lo: 0,    hi: 80,   unit: "" },
+  abv: { label: "ABV", eps: 0.2,   dec: 1, lo: 0,    hi: 25,   unit: "%" }
+};
+
+var SRM_HEX = ["#FFE699","#FFD878","#FFCA5A","#FFBF42","#FBB123","#F8A600","#F39C00","#EA8F00","#E58500","#DE7C00",
+  "#D77200","#CF6900","#CB6200","#C35900","#BB5100","#B54C00","#B04500","#A63E00","#A13700","#9B3200",
+  "#952D00","#8E2900","#882300","#821E00","#7B1A00","#771900","#701400","#6A0E00","#660D00","#5E0B00",
+  "#5A0A02","#600903","#520907","#4C0505","#470606","#440607","#3F0708","#3B0607","#3A070B","#36080A"];
+
+function srmHex(v) {
+  var i = Math.round(Number(v));
+  if (!isFinite(i) || i < 1) i = 1;
+  if (i > 40) i = 40;
+  return SRM_HEX[i - 1];
+}
+
+var DEFAULT_GUIDE = "bjcp2021";
+var GUIDE_ORDER = ["bjcp2021", "ba2026", "bjcp2015", "bjcp2008"];
+var GUIDE_META = {
+  bjcp2021: { label: "BJCP 2021", long: "BJCP 2021 Beer Style Guidelines", note: "Current BJCP beer guidelines", numbered: true, site: "bjcp.org" },
+  ba2026:   { label: "BA 2026", long: "Brewers Association 2026 Beer Style Guidelines", note: "The basis for GABF and World Beer Cup", numbered: false, site: "brewersassociation.org" },
+  bjcp2015: { label: "BJCP 2015", long: "BJCP 2015 Beer Style Guidelines", note: "Replaced by the 2021 edition", numbered: true, site: "bjcp.org" },
+  bjcp2008: { label: "BJCP 2008", long: "BJCP 2008 Style Guidelines", note: "Deprecated in 2015, kept for older recipes and scoresheets", numbered: true, site: "legacy.bjcp.org" }
+};
+
+function styleObj(row, gkey, catNames) {
+  var st = { code: row[0], label: row[1], name: row[2], catNum: row[3], catName: catNames[row[3]] || "", guide: gkey, v: false, r: {} };
+  if (row.length === 5 && row[4] && row[4].v) { st.v = true; }
+  else {
+    for (var i = 0; i < STAT_KEYS.length; i++) {
+      var lo = row[4 + i * 2], hi = row[5 + i * 2];
+      st.r[STAT_KEYS[i]] = (lo === null || hi === null) ? null : [lo, hi === -1 ? Infinity : hi];
+    }
+  }
+  var c = st.name.indexOf(": ");
+  st.short = c > 0 ? st.name.slice(c + 2) : st.name;
+  return st;
+}
+
+var GUIDES = {};
+GUIDE_ORDER.forEach(function (k) {
+  var d = GUIDE_DATA[k], names = {};
+  d.cats.forEach(function (c) { names[c[0]] = c[1]; });
+  var g = { key: k, meta: GUIDE_META[k], cats: d.cats.map(function (c) { return { num: c[0], name: c[1] }; }), list: [], byCode: {} };
+  d.rows.forEach(function (row) { var s = styleObj(row, k, names); g.list.push(s); g.byCode[s.code] = s; });
+  GUIDES[k] = g;
+});
+function getGuide(k) { return GUIDES[k] || GUIDES[DEFAULT_GUIDE]; }
+var STYLE_LIST = GUIDES[DEFAULT_GUIDE].list;
+var STYLE_BY_CODE = GUIDES[DEFAULT_GUIDE].byCode;
+
+function slugify(s) {
+  return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function styleUrl(st) {
+  if (st.guide === "ba2026") {
+    return "https://www.brewersassociation.org/edu/brewers-association-beer-style-guidelines/#" + st.code.slice(2);
+  }
+  if (st.guide === "bjcp2008") {
+    var m = /^(\d+)([A-Z]?)$/.exec(st.code);
+    var page = "https://legacy.bjcp.org/2008styles/style" + (m[1].length < 2 ? "0" : "") + m[1] + ".php";
+    return m[2] ? page + "#1" + m[2].toLowerCase() : page;
+  }
+  var year = st.guide === "bjcp2015" ? "2015" : "2021";
+  var sub = st.catNum === 27 ? "27A" : st.code.indexOf("-") > 0 ? st.label : st.code;
+  return "https://www.bjcp.org/style/" + year + "/" + st.catNum + "/" + sub + "/" + slugify(st.name) + "/";
+}
+
+function validGravity(g) { return typeof g === "number" && isFinite(g) && g >= 0.98 && g <= 1.2; }
+
+function calcAbv(og, fg) {
+  if (!validGravity(og) || !validGravity(fg) || fg >= og) return null;
+  return Math.round((og - fg) * 1312.5 + 1e-9) / 10;
+}
+
+function cleanNum(v, key) {
+  if (v === null || v === undefined || v === "") return null;
+  var n = typeof v === "number" ? v : parseFloat(v);
+  var m = STAT_META[key];
+  if (!isFinite(n) || n < m.lo || n > m.hi) return null;
+  return n;
+}
+
+function normalizeInput(input) {
+  input = input || {};
+  var out = { abvDerived: false };
+  STAT_KEYS.forEach(function (k) { out[k] = cleanNum(input[k], k); });
+  if (out.abv === null && out.og !== null && out.fg !== null) {
+    var a = calcAbv(out.og, out.fg);
+    if (a !== null) { out.abv = a; out.abvDerived = true; }
+  }
+  return out;
+}
+
+// Width used to measure a miss. An open ended range (SRM 40+) has no width,
+// so a miss below it is measured against half its lower bound.
+function rangeWidth(range, key) {
+  var lo = range[0], hi = range[1];
+  if (hi === Infinity) return Math.max(lo * 0.5, STAT_META[key].eps * 4);
+  return Math.max(hi - lo, STAT_META[key].eps);
+}
+
+function statCheck(range, value, key) {
+  var lo = range[0], hi = range[1];
+  var w = rangeWidth(range, key);
+  var tol = 1e-9;
+  var open = hi === Infinity;
+  if (value >= lo - tol && value <= hi + tol) {
+    return { status: "in", dist: 0, gap: 0, dir: "", mid: open ? 0.25 : Math.abs(value - (lo + hi) / 2) / w };
+  }
+  var under = value < lo;
+  var gap = under ? lo - value : value - hi;
+  var d = gap / w;
+  return { status: d <= 0.5 + tol ? "near" : "far", dist: d, gap: gap, dir: under ? "under" : "over", mid: open ? 0.25 + d : Math.abs(value - (lo + hi) / 2) / w };
+}
+
+function checkStyle(st, inp, keys) {
+  return keys.map(function (k) {
+    var range = st.r[k];
+    if (inp[k] === null) return { key: k, value: null, range: range, status: "none", dist: 0, gap: 0, dir: "", mid: 0 };
+    if (!range) return { key: k, value: inp[k], range: null, status: "na", dist: 0, gap: 0, dir: "", mid: 0 };
+    var c = statCheck(range, inp[k], k);
+    c.key = k; c.value = inp[k]; c.range = range;
+    return c;
+  });
+}
+
+function scoreStyles(input, opts) {
+  var g = getGuide(opts && opts.guide);
+  var inp = normalizeInput(input);
+  var keys = STAT_KEYS.filter(function (k) { return inp[k] !== null; });
+  if (!keys.length) return { empty: true, guide: g.key, keys: [], fits: [], close: [], varies: [], abv: null, abvDerived: false };
+  var cat = opts && opts.cat ? Number(opts.cat) : 0;
+  var fits = [], close = [], varies = [];
+  g.list.forEach(function (st) {
+    if (cat && st.catNum !== cat) return;
+    if (st.v) { varies.push({ code: st.code, style: st }); return; }
+    var checks = checkStyle(st, inp, keys);
+    var scored = checks.filter(function (c) { return c.status !== "na"; });
+    if (!scored.length) return;
+    var misses = scored.filter(function (c) { return c.status !== "in"; });
+    var hits = scored.length - misses.length;
+    var score = scored.reduce(function (a, c) { return a + c.mid; }, 0) / scored.length;
+    if (!misses.length) {
+      fits.push({ code: st.code, style: st, checks: checks, misses: [], score: score, scored: scored.length });
+    } else if (hits >= 1 && misses.every(function (c) { return c.status === "near"; })) {
+      var pen = misses.reduce(function (a, c) { return a + c.dist; }, 0);
+      close.push({ code: st.code, style: st, checks: checks, misses: misses, penalty: pen, score: score, scored: scored.length });
+    }
+  });
+  // More statistics checked ranks higher, then nearest the middle of each range.
+  fits.sort(function (a, b) { return (b.scored - a.scored) || (a.score - b.score); });
+  close.sort(function (a, b) { return (a.misses.length - b.misses.length) || (a.penalty - b.penalty) || (a.score - b.score); });
+  return { empty: false, guide: g.key, keys: keys, fits: fits, close: close.slice(0, 15), varies: varies, abv: inp.abv, abvDerived: inp.abvDerived };
+}
+
+function judgeStyle(code, input, guideKey) {
+  var g = getGuide(guideKey);
+  var st = g.byCode[code];
+  if (!st) return null;
+  if (st.v) return { varies: true, code: st.code, style: st };
+  var inp = normalizeInput(input);
+  var checks = checkStyle(st, inp, STAT_KEYS);
+  var entered = checks.filter(function (c) { return c.status !== "none" && c.status !== "na"; });
+  var misses = entered.filter(function (c) { return c.status !== "in"; });
+  var verdict = !entered.length ? "none" : !misses.length ? "in" :
+    misses.every(function (c) { return c.status === "near"; }) ? "close" : "out";
+  return { varies: false, code: st.code, style: st, checks: checks, entered: entered.length,
+           hits: entered.length - misses.length, misses: misses, verdict: verdict, abvDerived: inp.abvDerived };
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var LS_LAST = "appaday-209-last";
+  var LS_BATCHES = "appaday-209-batches";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function lsGet(k, fallback) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmt(v, key) { return Number(v).toFixed(STAT_META[key].dec); }
+  function fmtRange(r, key) {
+    if (r[1] === Infinity) return fmt(r[0], key) + STAT_META[key].unit + " and up";
+    return fmt(r[0], key) + " to " + fmt(r[1], key) + STAT_META[key].unit;
+  }
+
+  var state = { vals: { og: "", fg: "", ibu: "", srm: "", abv: "" }, abvManual: false, guide: DEFAULT_GUIDE, cat: 0, mode: "find", style: "" };
+  function G() { return getGuide(state.guide); }
+  function siteText(st) { return "Read on " + GUIDE_META[st.guide].site; }
+  var deleteArm = null;
+
+  // ---------- input parsing ----------
+  function parseField(key, raw) {
+    var s = String(raw || "").trim().replace(",", ".");
+    if (!s) return { value: null, note: "", bad: false };
+    if (!/^-?\d*\.?\d+$/.test(s) && !/^\d+\.$/.test(s)) return { value: null, note: "Numbers only", bad: true };
+    var n = parseFloat(s);
+    var note = "";
+    if (key === "og" || key === "fg") {
+      if (n >= 980 && n <= 1200) { n = n / 1000; note = "Reads as " + n.toFixed(3); }
+      else if (n > 1.2 && n < 200) { n = 1 + n / 1000; note = "Reads as " + n.toFixed(3); }
+    }
+    if (cleanNum(n, key) === null) return { value: null, note: "Check this value", bad: true };
+    return { value: n, note: note, bad: false };
+  }
+
+  function currentInput() {
+    var p = {};
+    STAT_KEYS.forEach(function (k) { p[k] = parseField(k, state.vals[k]); });
+    var calc = (p.og.value !== null && p.fg.value !== null) ? calcAbv(p.og.value, p.fg.value) : null;
+    var locked = calc !== null && !state.abvManual;
+    var input = { og: p.og.value, fg: p.fg.value, ibu: p.ibu.value, srm: p.srm.value, abv: locked ? null : p.abv.value };
+    return { parsed: p, calc: calc, locked: locked, input: input,
+             inverted: p.og.value !== null && p.fg.value !== null && calc === null };
+  }
+
+  // ---------- render: inputs ----------
+  var HINTS = { og: "Original gravity", fg: "Final gravity", ibu: "Bitterness", srm: "Color", abv: "Alcohol by volume" };
+  function renderInputs(ci) {
+    STAT_KEYS.forEach(function (k) {
+      var field = document.querySelector('.field[data-key="' + k + '"]');
+      var inputEl = $("in-" + k);
+      var hint = $("hint-" + k);
+      var p = ci.parsed[k];
+      field.classList.toggle("bad", p.bad && !(k === "abv" && ci.locked));
+      hint.textContent = p.bad ? p.note : (p.note || HINTS[k]);
+      if (k === "fg" && ci.inverted) { field.classList.add("bad"); hint.textContent = "FG must be below OG"; }
+      if (k === "srm" && p.value !== null && !p.bad) hint.textContent = "Color " + srmWord(p.value);
+    });
+    var abvField = document.querySelector('.field[data-key="abv"]');
+    var abvIn = $("in-abv"), tag = $("abv-tag");
+    if (ci.calc !== null) {
+      tag.hidden = false;
+      if (ci.locked) {
+        abvIn.readOnly = true;
+        abvIn.value = ci.calc.toFixed(1);
+        abvField.classList.add("locked");
+        tag.textContent = "calculated";
+        tag.classList.add("on");
+        tag.setAttribute("aria-label", "ABV calculated from OG and FG. Tap to type your own ABV");
+        $("hint-abv").textContent = "From OG and FG";
+      } else {
+        abvIn.readOnly = false;
+        if (document.activeElement !== abvIn) abvIn.value = state.vals.abv;
+        abvField.classList.remove("locked");
+        tag.textContent = "manual";
+        tag.classList.remove("on");
+        tag.setAttribute("aria-label", "ABV typed by hand. Tap to use the calculated " + ci.calc.toFixed(1) + " percent");
+        if (!ci.parsed.abv.bad) $("hint-abv").textContent = "Calculated would be " + ci.calc.toFixed(1) + "%";
+      }
+    } else {
+      tag.hidden = true;
+      abvIn.readOnly = false;
+      abvField.classList.remove("locked");
+      if (document.activeElement !== abvIn) abvIn.value = state.vals.abv;
+    }
+  }
+
+  function srmWord(v) {
+    if (v < 3) return "straw";
+    if (v < 5) return "gold";
+    if (v < 9) return "deep gold";
+    if (v < 14) return "amber";
+    if (v < 18) return "copper";
+    if (v < 24) return "brown";
+    if (v < 30) return "dark brown";
+    return "black";
+  }
+
+  // ---------- render: chips ----------
+  function renderChips() {
+    var g = G();
+    var html = '<button type="button" class="chip" data-cat="0" aria-pressed="' + (state.cat === 0) + '">All</button>';
+    g.cats.forEach(function (c) {
+      html += '<button type="button" class="chip" data-cat="' + c.num + '" aria-pressed="' + (state.cat === c.num) + '">' +
+        (g.meta.numbered ? "<b>" + c.num + "</b>" : "") + esc(c.name) + "</button>";
+    });
+    $("chips").innerHTML = html;
+    $("chips").scrollLeft = 0;
+  }
+
+  function renderGuides() {
+    $("guide-pills").innerHTML = GUIDE_ORDER.map(function (k) {
+      var m = GUIDE_META[k], on = k === state.guide;
+      return '<button type="button" class="guide-pill" role="radio" data-guide="' + k + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '">' +
+        esc(m.label) + "<small>" + GUIDES[k].list.length + " styles</small></button>";
+    }).join("");
+    $("guide-note").textContent = GUIDE_META[state.guide].long + ". " + GUIDE_META[state.guide].note + ".";
+  }
+
+  function setGuide(k) {
+    if (!GUIDES[k] || k === state.guide) return;
+    var old = G().byCode[state.style];
+    state.guide = k;
+    state.cat = 0;
+    var now = G().byCode[state.style];
+    if (!old || !now || now.name !== old.name) state.style = "";
+    renderGuides();
+    renderChips();
+    if (state.mode === "judge") renderStyleList();
+    update();
+  }
+
+  // ---------- bars ----------
+  function barHtml(key, c) {
+    if (!c.range) {
+      return '<div class="bar-row"><div class="bar-label"><span class="lhs"><span class="k">' + STAT_META[key].label + "</span> " +
+        (c.value !== null ? '<span class="val">' + esc(fmt(c.value, key) + STAT_META[key].unit) + "</span> " : "") +
+        '<span class="st none">Not published</span></span><span class="rng">no range in this guide</span></div></div>';
+    }
+    var lo = c.range[0], hi = c.range[1], open = hi === Infinity;
+    var w = rangeWidth(c.range, key);
+    if (open) hi = Math.max(lo + w * 1.5, c.value !== null ? c.value + w * 0.2 : 0);
+    var tlo = lo - 0.25 * w, thi = open ? hi : hi + 0.25 * w, span = thi - tlo;
+    function pct(x) { var p = (x - tlo) / span * 100; return Math.max(0, Math.min(100, p)); }
+    var bandL = pct(lo), bandW = (open ? 100 : pct(hi)) - bandL;
+    var bandStyle = "left:" + bandL.toFixed(2) + "%;width:" + bandW.toFixed(2) + "%";
+    var bandCls = key === "srm" ? "band srm" : "band";
+    if (key === "srm") {
+      var stops = [];
+      for (var i = 0; i <= 4; i++) { var v = lo + (hi - lo) * i / 4; stops.push(srmHex(v) + " " + (i * 25) + "%"); }
+      bandStyle += ";background:linear-gradient(90deg," + stops.join(",") + ")";
+    }
+    var mark = "", chip, valTxt = "";
+    if (c.status === "none") {
+      chip = '<span class="st none">Not entered</span>';
+    } else {
+      valTxt = fmt(c.value, key) + STAT_META[key].unit;
+      var raw = (c.value - tlo) / span * 100;
+      var edge = raw < 0 ? " edge-l" : raw > 100 ? " edge-r" : "";
+      var cls = "mark" + (c.status === "in" ? "" : " " + c.status) + edge + (key === "srm" ? " swatch" : "");
+      var ms = "left:" + pct(c.value).toFixed(2) + "%" + (key === "srm" ? ";background:" + srmHex(c.value) : "");
+      mark = '<span class="' + cls + '" style="' + ms + '" aria-hidden="true"></span>';
+      if (c.status === "in") chip = '<span class="st in">In range</span>';
+      else {
+        var g = fmt(c.gap, key) + STAT_META[key].unit + " " + c.dir;
+        chip = c.status === "near" ? '<span class="st near">Just outside, ' + g + "</span>" : '<span class="st far">Out, ' + g + "</span>";
+      }
+    }
+    return '<div class="bar-row">' +
+      '<div class="bar-label"><span class="lhs"><span class="k">' + STAT_META[key].label + "</span> " +
+      (valTxt ? '<span class="val">' + esc(valTxt) + "</span> " : "") + chip + "</span>" +
+      '<span class="rng">' + fmtRange(c.range, key) + "</span></div>" +
+      '<div class="track" role="img" aria-label="' + esc(STAT_META[key].label + " range " + fmtRange(c.range, key) + (valTxt ? ", yours " + valTxt : "")) + '">' +
+      '<span class="' + bandCls + '" style="' + bandStyle + '"></span>' + mark + "</div></div>";
+  }
+
+  function missText(misses) {
+    return misses.map(function (m) { return STAT_META[m.key].label + " (" + fmt(m.gap, m.key) + STAT_META[m.key].unit + " " + m.dir + ")"; }).join(", ");
+  }
+
+  function cardHtml(item, kind) {
+    var st = item.style;
+    var bars = item.checks.map(function (c) { return barHtml(c.key, c); }).join("");
+    return '<article class="card' + (kind === "close" ? " close" : "") + '">' +
+      '<div class="card-top"><span class="code">' + esc(st.label) + "</span><div><h3>" + esc(st.short) + "</h3>" +
+      '<p class="cat">' + st.catNum + ". " + esc(st.catName) + "</p></div></div>" +
+      (kind === "close" ? '<p class="miss-line">Just outside on ' + esc(missText(item.misses)) + "</p>" : "") +
+      '<div class="bars">' + bars + "</div>" +
+      '<div class="card-foot"><button type="button" class="btn judge-btn" data-code="' + esc(st.code) + '">Judge against this</button>' +
+      '<a href="' + styleUrl(st) + '" target="_blank" rel="noopener">' + siteText(st) + "</a></div></article>";
+  }
+
+  function variesHtml(list, open) {
+    if (!list.length) return "";
+    var items = list.map(function (v) {
+      var st = v.style || G().byCode[v.code];
+      return '<li><a href="' + styleUrl(st) + '" target="_blank" rel="noopener"><span>' + esc(st.label) + "</span>" + esc(st.short) + "</a></li>";
+    }).join("");
+    return '<details class="varies"' + (open ? " open" : "") + '><summary>Stats vary <span class="count" style="font-family:var(--mono);font-weight:500;color:var(--muted)">' + list.length + "</span></summary>" +
+      '<div class="varies-body">These styles take their numbers from a base style or type the entrant names, publish too few numbers, or cover nearly any beer, so they are not scored here. Open one to check the entry requirements.' +
+      '<ul class="varies-list">' + items + "</ul></div></details>";
+  }
+
+  // ---------- render: find ----------
+  function renderFind(ci) {
+    var view = $("find-view");
+    var res = scoreStyles(ci.input, { cat: state.cat, guide: state.guide });
+    if (res.empty) {
+      view.innerHTML = '<div class="empty"><h2>Which style is your beer?</h2>' +
+        "<p>Enter any of OG, FG, IBU, SRM or ABV. Every style in the " + esc(G().meta.long) + " is checked as you type, the ones that fit every number rise to the top, and the other guidelines are checked alongside.</p>" +
+        '<button type="button" class="btn primary" id="example-btn">Try an example batch</button></div>';
+      return;
+    }
+    var catObj = G().cats.filter(function (c) { return c.num === state.cat; })[0];
+    var catTxt = catObj ? " in " + (G().meta.numbered ? catObj.num + ". " : "") + catObj.name : "";
+    var html = '<p class="summary"><strong>' + esc(G().meta.label) + ":</strong> <strong>" + res.fits.length + "</strong> " + (res.fits.length === 1 ? "style fits" : "styles fit") +
+      " every stat you entered" + esc(catTxt) + ", <strong>" + res.close.length + "</strong> close" +
+      (res.abvDerived ? ". ABV " + res.abv.toFixed(1) + "% calculated from OG and FG." : ".") + "</p>";
+    html += acrossHtml(ci);
+    html += '<div class="group-head"><h2>Fits every stat</h2><span class="count">' + res.fits.length + "</span></div>";
+    html += res.fits.length ? '<div class="grid">' + res.fits.map(function (f) { return cardHtml(f, "fit"); }).join("") + "</div>"
+      : '<p class="summary">No style matches every number' + catTxt + ". Check the close list below.</p>";
+    html += '<div class="group-head"><h2>Close</h2><span class="count">' + res.close.length + "</span></div>";
+    html += res.close.length ? '<div class="grid">' + res.close.map(function (f) { return cardHtml(f, "close"); }).join("") + "</div>"
+      : '<p class="summary">Nothing else lands within half a range on every miss.</p>';
+    html += variesHtml(res.varies, false);
+    view.innerHTML = html;
+  }
+
+  function acrossHtml(ci) {
+    var items = GUIDE_ORDER.filter(function (k) { return k !== state.guide; }).map(function (k) {
+      var r = scoreStyles(ci.input, { guide: k });
+      var top = r.fits.length ? r.fits : r.close;
+      var names = top.slice(0, 2).map(function (f) { return f.style.short; }).join(", ");
+      var line = r.fits.length ? r.fits.length + " fit" + (r.fits.length === 1 ? "s" : "") + ": " + names + (r.fits.length > 2 ? " and more" : "")
+        : r.close.length ? "None fit. Closest: " + names : "Nothing fits or comes close";
+      return '<button type="button" class="across-item" data-guide="' + k + '"><b>' + esc(GUIDE_META[k].label) + "</b><span>" + esc(line) + "</span><em>Switch to " + esc(GUIDE_META[k].label) + "</em></button>";
+    }).join("");
+    return '<section class="across" aria-label="Other guidelines"><h2>In the other guidelines</h2><div class="across-list">' + items + "</div></section>";
+  }
+
+  // ---------- render: judge ----------
+  function renderStyleList() {
+    var q = $("style-filter").value.trim().toLowerCase();
+    var list = G().list.filter(function (s) {
+      if (state.cat && s.catNum !== state.cat) return false;
+      if (!q) return true;
+      return s.code.toLowerCase().indexOf(q) === 0 || s.name.toLowerCase().indexOf(q) >= 0 ||
+        slugify(s.name).indexOf(slugify(q)) >= 0 || s.catName.toLowerCase().indexOf(q) >= 0;
+    });
+    $("style-list").innerHTML = list.length ? list.map(function (s) {
+      return '<button type="button" class="style-opt" role="option" data-code="' + esc(s.code) + '" aria-selected="' + (s.code === state.style) + '">' +
+        "<span>" + esc(s.label) + "</span>" + esc(s.short) + (s.v ? "<em>varies</em>" : "") + "</button>";
+    }).join("") : '<p class="summary" style="padding:.5rem">No style matches that search.</p>';
+    var box = $("style-list"), sel = box.querySelector('[aria-selected="true"]');
+    if (sel) box.scrollTop = Math.max(0, sel.offsetTop - box.offsetTop - 48);
+  }
+
+  function renderVerdict(ci) {
+    var el = $("verdict");
+    el.className = "panel verdict";
+    if (!state.style || !G().byCode[state.style]) {
+      el.innerHTML = '<p class="kicker">No style picked</p><h2>Pick a style to judge against</h2><p class="sub">Choose from the list, or tap Judge against this on any result in Find.</p>';
+      return;
+    }
+    var j = judgeStyle(state.style, ci.input, state.guide);
+    var st = j.style;
+    var kicker = '<p class="kicker">' + esc(G().meta.label) + " &middot; " + esc(st.label) + " &middot; " + esc(st.catName) + "</p>";
+    var link = '<p><a href="' + styleUrl(st) + '" target="_blank" rel="noopener">Read ' + esc(st.short) + " on " + GUIDE_META[st.guide].site + "</a></p>";
+    if (j.varies) {
+      el.innerHTML = kicker + "<h2>" + esc(st.short) + "</h2><p class=\"sub\">The numbers for this style vary with the base style or type the entrant declares, so there is no single range to judge against. Switch to that base style here instead.</p>" + link;
+      return;
+    }
+    var head, sub;
+    if (j.verdict === "none") { head = "Enter your numbers above"; sub = "The bars show the published ranges for " + st.short + "."; }
+    else if (j.verdict === "in") { head = "To style on every stat entered"; sub = j.hits + " of " + j.entered + " in range."; el.classList.add("in"); }
+    else if (j.verdict === "close") { head = "Just outside on " + j.misses.map(function (m) { return STAT_META[m.key].label; }).join(" and "); sub = j.hits + " of " + j.entered + " in range. The misses are within half a range."; el.classList.add("close"); }
+    else {
+      var far = j.misses.filter(function (m) { return m.status === "far"; });
+      head = "Out of style on " + far.map(function (m) { return STAT_META[m.key].label; }).join(" and ");
+      sub = j.hits + " of " + j.entered + " in range."; el.classList.add("out");
+    }
+    if (j.abvDerived) sub += " ABV calculated from OG and FG.";
+    var unpub = j.checks.filter(function (c) { return !c.range; }).map(function (c) { return STAT_META[c.key].label; });
+    if (unpub.length) sub += " This guide publishes no " + unpub.join(" or ") + " range for it.";
+    el.innerHTML = kicker + "<h2>" + esc(head) + "</h2><p class=\"sub\"><strong style=\"color:var(--text)\">" + esc(st.short) + "</strong>. " + esc(sub) + "</p>" +
+      '<div class="bars">' + j.checks.map(function (c) { return barHtml(c.key, c); }).join("") + "</div>" + link;
+  }
+
+  // ---------- URL + persistence ----------
+  function syncUrl() {
+    try {
+      var q = new URLSearchParams();
+      STAT_KEYS.forEach(function (k) {
+        if (k === "abv" && !state.abvManual && currentInput().locked) return;
+        var p = parseField(k, state.vals[k]);
+        if (p.value !== null) q.set(k, k === "og" || k === "fg" ? p.value.toFixed(3) : String(p.value));
+      });
+      if (state.abvManual) q.set("abvm", "1");
+      if (state.guide !== DEFAULT_GUIDE) q.set("g", state.guide);
+      if (state.cat) q.set("cat", String(state.cat));
+      if (state.mode === "judge") q.set("mode", "judge");
+      if (state.style) q.set("style", state.style);
+      var s = q.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+    } catch (e) { /* file:// or sandboxed frames */ }
+  }
+
+  function saveLast() { lsSet(LS_LAST, { vals: state.vals, abvManual: state.abvManual, guide: state.guide, cat: state.cat, mode: state.mode, style: state.style }); }
+
+  function readUrl() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return null; }
+    var found = false, s = { vals: { og: "", fg: "", ibu: "", srm: "", abv: "" }, abvManual: false, guide: DEFAULT_GUIDE, cat: 0, mode: "find", style: "" };
+    if (GUIDES[q.get("g")]) { s.guide = q.get("g"); found = true; }
+    var g = getGuide(s.guide);
+    STAT_KEYS.forEach(function (k) {
+      if (!q.has(k)) return;
+      var p = parseField(k, q.get(k));
+      if (p.value !== null) { s.vals[k] = q.get(k).trim(); found = true; }
+    });
+    if (q.get("abvm") === "1" && s.vals.abv) s.abvManual = true;
+    var cat = parseInt(q.get("cat"), 10);
+    if (g.cats.some(function (c) { return c.num === cat; })) { s.cat = cat; found = true; }
+    if (q.get("mode") === "judge") { s.mode = "judge"; found = true; }
+    var style = (q.get("style") || "").toUpperCase();
+    if (g.byCode[style]) { s.style = style; found = true; }
+    return found ? s : null;
+  }
+
+  function sanitizeSaved(o) {
+    if (!o || typeof o !== "object") return null;
+    var s = { vals: { og: "", fg: "", ibu: "", srm: "", abv: "" }, abvManual: !!o.abvManual, guide: GUIDES[o.guide] ? o.guide : DEFAULT_GUIDE, cat: 0, mode: o.mode === "judge" ? "judge" : "find", style: "" };
+    var g = getGuide(s.guide);
+    STAT_KEYS.forEach(function (k) { if (o.vals && typeof o.vals[k] === "string") s.vals[k] = o.vals[k].slice(0, 12); });
+    if (g.cats.some(function (c) { return c.num === o.cat; })) s.cat = o.cat;
+    if (typeof o.style === "string" && g.byCode[o.style]) s.style = o.style;
+    return s;
+  }
+
+  // ---------- update ----------
+  function update() {
+    var ci = currentInput();
+    renderInputs(ci);
+    if (state.mode === "find") renderFind(ci);
+    else { renderVerdict(ci); }
+    syncUrl();
+    saveLast();
+  }
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(update, 150); }
+
+  function setMode(m) {
+    state.mode = m;
+    $("mode-find").setAttribute("aria-selected", String(m === "find"));
+    $("mode-judge").setAttribute("aria-selected", String(m === "judge"));
+    $("find-view").hidden = m !== "find";
+    $("judge-view").hidden = m !== "judge";
+    if (m === "judge") renderStyleList();
+    update();
+  }
+
+  function applyState(s) {
+    state.vals = s.vals; state.abvManual = s.abvManual; state.guide = GUIDES[s.guide] ? s.guide : DEFAULT_GUIDE; state.cat = s.cat; state.style = s.style;
+    STAT_KEYS.forEach(function (k) { $("in-" + k).value = state.vals[k]; });
+    renderGuides();
+    renderChips();
+    setMode(s.mode);
+  }
+
+  // ---------- toast ----------
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+
+  // ---------- batches ----------
+  function getBatches() {
+    var b = lsGet(LS_BATCHES, []);
+    return Array.isArray(b) ? b.filter(function (x) { return x && typeof x.id === "string"; }) : [];
+  }
+  function batchSummary(b) {
+    var parts = [];
+    STAT_KEYS.forEach(function (k) {
+      if (k === "abv" && !b.abvManual && b.vals && parseField("og", b.vals.og).value !== null && parseField("fg", b.vals.fg).value !== null) return;
+      var pv = b.vals ? parseField(k, b.vals[k]) : { value: null };
+      if (pv.value !== null) parts.push(STAT_META[k].label + " " + fmt(pv.value, k) + STAT_META[k].unit);
+    });
+    return parts.join("  ") || "No numbers";
+  }
+  function renderBatches() {
+    var list = getBatches();
+    var el = $("batch-list");
+    if (!list.length) {
+      el.innerHTML = "<p>No saved batches yet. Enter your numbers and tap Save batch to keep them here.</p>";
+      return;
+    }
+    el.innerHTML = list.map(function (b) {
+      return '<div class="batch" data-id="' + esc(b.id) + '">' +
+        '<p class="batch-name">' + esc(b.name) + "</p>" +
+        '<p class="batch-meta">' + esc(batchSummary(b)) + (b.date ? "  |  " + esc(b.date) : "") + "</p>" +
+        '<div class="batch-actions">' +
+        '<button type="button" class="btn primary" data-act="load">Load</button>' +
+        '<button type="button" class="btn" data-act="rename">Rename</button>' +
+        '<button type="button" class="btn danger" data-act="delete">Delete</button></div></div>';
+    }).join("");
+  }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function openModal() {
+    renderBatches();
+    $("modal").hidden = false;
+    $("modal-close").focus();
+  }
+  function closeModal() {
+    $("modal").hidden = true;
+    deleteArm = null;
+    $("gear-btn").focus();
+  }
+
+  // ---------- share ----------
+  function shareText() {
+    var ci = currentInput();
+    var parts = [];
+    STAT_KEYS.forEach(function (k) {
+      var v = k === "abv" && ci.locked ? ci.calc : ci.parsed[k].value;
+      if (v !== null && v !== undefined) parts.push(STAT_META[k].label + " " + fmt(v, k) + STAT_META[k].unit);
+    });
+    var gl = G().meta.label;
+    if (state.mode === "judge" && state.style && G().byCode[state.style]) {
+      var j = judgeStyle(state.style, ci.input, state.guide);
+      var st = G().byCode[state.style];
+      if (j && !j.varies && j.verdict !== "none") {
+        var word = j.verdict === "in" ? "to style" : j.verdict === "close" ? "just outside" : "out of style";
+        return "My beer (" + parts.join(", ") + ") is " + word + " for " + gl + " " + st.label + " " + st.short + ".";
+      }
+    } else if (parts.length) {
+      var r = scoreStyles(ci.input, { cat: state.cat, guide: state.guide });
+      if (r.fits.length) return "My beer (" + parts.join(", ") + ") fits " + gl + " " + r.fits.slice(0, 3).map(function (f) { return f.style.short; }).join(", ") + ".";
+    }
+    return parts.length ? "My beer: " + parts.join(", ") + "." : "Find the BJCP style for your beer.";
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function doShare() {
+    syncUrl();
+    var url = location.href, text = shareText();
+    if (navigator.share) {
+      navigator.share({ title: "BJCP Style Finder", text: text, url: url }).catch(function (e) {
+        if (e && e.name === "AbortError") return;
+        copyText(text + " " + url).then(function (ok) { toast(ok ? "Link copied" : "Could not copy the link"); });
+      });
+      return;
+    }
+    copyText(text + " " + url).then(function (ok) { toast(ok ? "Link copied" : "Could not copy the link"); });
+  }
+
+  // ---------- events ----------
+  STAT_KEYS.forEach(function (k) {
+    $("in-" + k).addEventListener("input", function (e) {
+      if (k === "abv" && e.target.readOnly) return;
+      state.vals[k] = e.target.value.slice(0, 12);
+      schedule();
+    });
+  });
+  $("abv-tag").addEventListener("click", function () {
+    var ci = currentInput();
+    if (ci.locked) {
+      state.abvManual = true;
+      if (!state.vals.abv) state.vals.abv = ci.calc.toFixed(1);
+      update();
+      $("in-abv").focus();
+      $("in-abv").select();
+    } else {
+      state.abvManual = false;
+      state.vals.abv = "";
+      update();
+    }
+  });
+  $("clear-btn").addEventListener("click", function () {
+    state.vals = { og: "", fg: "", ibu: "", srm: "", abv: "" };
+    state.abvManual = false;
+    STAT_KEYS.forEach(function (k) { $("in-" + k).value = ""; });
+    update();
+    $("in-og").focus();
+  });
+  $("mode-find").addEventListener("click", function () { setMode("find"); });
+  $("mode-judge").addEventListener("click", function () { setMode("judge"); });
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.cat = parseInt(b.getAttribute("data-cat"), 10) || 0;
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+      c.setAttribute("aria-pressed", String(c === b));
+    });
+    if (state.mode === "judge") renderStyleList();
+    update();
+  });
+  $("guide-pills").addEventListener("click", function (e) {
+    var b = e.target.closest(".guide-pill");
+    if (b) setGuide(b.getAttribute("data-guide"));
+  });
+  $("guide-pills").addEventListener("keydown", function (e) {
+    if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    var i = GUIDE_ORDER.indexOf(state.guide) + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1);
+    setGuide(GUIDE_ORDER[(i + GUIDE_ORDER.length) % GUIDE_ORDER.length]);
+    var on = document.querySelector('.guide-pill[aria-checked="true"]');
+    if (on) on.focus();
+  });
+  $("find-view").addEventListener("click", function (e) {
+    var ag = e.target.closest(".across-item");
+    if (ag) { setGuide(ag.getAttribute("data-guide")); return; }
+    var ex = e.target.closest("#example-btn");
+    if (ex) {
+      state.vals = { og: "1.052", fg: "1.011", ibu: "38", srm: "7", abv: "" };
+      state.abvManual = false;
+      STAT_KEYS.forEach(function (k) { $("in-" + k).value = state.vals[k]; });
+      update();
+      return;
+    }
+    var jb = e.target.closest(".judge-btn");
+    if (jb) {
+      state.style = jb.getAttribute("data-code");
+      $("style-filter").value = "";
+      setMode("judge");
+      window.scrollTo(0, 0);
+    }
+  });
+  $("style-filter").addEventListener("input", renderStyleList);
+  $("style-list").addEventListener("click", function (e) {
+    var b = e.target.closest(".style-opt");
+    if (!b) return;
+    state.style = b.getAttribute("data-code");
+    Array.prototype.forEach.call(document.querySelectorAll(".style-opt"), function (o) {
+      o.setAttribute("aria-selected", String(o === b));
+    });
+    update();
+    if (window.matchMedia("(max-width: 899px)").matches) $("verdict").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("save-open").addEventListener("click", function () {
+    $("save-form").hidden = false;
+    $("save-open").hidden = true;
+    $("save-name").value = "Batch " + todayStr();
+    $("save-name").focus();
+    $("save-name").select();
+  });
+  function closeSaveForm() { $("save-form").hidden = true; $("save-open").hidden = false; }
+  $("save-cancel").addEventListener("click", closeSaveForm);
+  function commitSave() {
+    var hasAny = STAT_KEYS.some(function (k) { return state.vals[k]; });
+    if (!hasAny) { toast("Enter at least one number first"); return; }
+    var name = $("save-name").value.trim().slice(0, 60) || "Batch " + todayStr();
+    var list = getBatches();
+    list.unshift({ id: "b" + Date.now().toString(36), name: name, vals: JSON.parse(JSON.stringify(state.vals)), abvManual: state.abvManual, date: todayStr() });
+    if (lsSet(LS_BATCHES, list.slice(0, 100))) toast("Saved " + name);
+    else toast("Could not save on this device");
+    closeSaveForm();
+  }
+  $("save-confirm").addEventListener("click", commitSave);
+  $("save-name").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") commitSave();
+    if (e.key === "Escape") closeSaveForm();
+  });
+
+  $("gear-btn").addEventListener("click", openModal);
+  $("modal-close").addEventListener("click", closeModal);
+  $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("modal").hidden) closeModal(); });
+  $("batch-list").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var box = btn.closest(".batch");
+    var id = box.getAttribute("data-id");
+    var list = getBatches();
+    var b = list.filter(function (x) { return x.id === id; })[0];
+    if (!b) { renderBatches(); return; }
+    var act = btn.getAttribute("data-act");
+    if (act === "load") {
+      var s = sanitizeSaved({ vals: b.vals, abvManual: b.abvManual, guide: state.guide, cat: state.cat, mode: state.mode, style: state.style });
+      state.vals = s.vals; state.abvManual = s.abvManual;
+      STAT_KEYS.forEach(function (k) { $("in-" + k).value = state.vals[k]; });
+      closeModal();
+      update();
+      toast("Loaded " + b.name);
+    } else if (act === "rename") {
+      var actions = box.querySelector(".batch-actions");
+      actions.innerHTML = '<label class="sr-only" for="rn-' + esc(id) + '">New name</label>' +
+        '<input class="text-in" id="rn-' + esc(id) + '" maxlength="60" value="' + esc(b.name) + '">' +
+        '<button type="button" class="btn primary" data-act="rename-save">Save name</button>' +
+        '<button type="button" class="btn" data-act="rename-cancel">Cancel</button>';
+      var inp = actions.querySelector("input");
+      inp.focus(); inp.select();
+      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") actions.querySelector('[data-act="rename-save"]').click(); });
+    } else if (act === "rename-save") {
+      var nv = box.querySelector("input").value.trim().slice(0, 60);
+      if (nv) { b.name = nv; lsSet(LS_BATCHES, list); toast("Renamed"); }
+      renderBatches();
+    } else if (act === "rename-cancel") {
+      renderBatches();
+    } else if (act === "delete") {
+      if (deleteArm === id) {
+        lsSet(LS_BATCHES, list.filter(function (x) { return x.id !== id; }));
+        deleteArm = null;
+        renderBatches();
+        toast("Deleted " + b.name);
+      } else {
+        deleteArm = id;
+        btn.textContent = "Tap again to delete";
+        setTimeout(function () {
+          if (deleteArm === id) { deleteArm = null; if (btn.isConnected) btn.textContent = "Delete"; }
+        }, 4000);
+      }
+    }
+  });
+  $("share-btn").addEventListener("click", doShare);
+
+  // ---------- init ----------
+  var initial = readUrl() || sanitizeSaved(lsGet(LS_LAST, null)) ||
+    { vals: { og: "", fg: "", ibu: "", srm: "", abv: "" }, abvManual: false, guide: DEFAULT_GUIDE, cat: 0, mode: "find", style: "" };
+  applyState(initial);
+})();
+</script>
+</body>
+</html>
